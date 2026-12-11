@@ -1,0 +1,1775 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>tự do Restaurant &amp; Café — Banani, Dhaka</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            forest: '#14362C',
+            'forest-dark': '#0D261F',
+            cream: '#F7F3EA',
+            'off-white': '#FCFBF7',
+            sage: '#9BAE98',
+            amberwarm: '#C87A3B',
+            burgundy: '#5B1D26',
+            charcoal: '#232522'
+          },
+          fontFamily: {
+            serif: ['"Playfair Display"', 'Georgia', 'serif'],
+            sans: ['"Inter"', 'system-ui', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+      background-color: #FCFBF7;
+      color: #232522;
+    }
+    .font-serif { font-family: 'Playfair Display', Georgia, serif; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    .fade-in { animation: fadeIn 0.28s ease-out; }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-forest selection:text-cream overflow-x-hidden">
+
+  <!-- Top Hours & Location Strip -->
+  <div class="bg-forest-dark text-cream/90 text-xs py-2 px-4 border-b border-white/10">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
+      <div class="flex flex-wrap items-center gap-x-4 gap-y-1">
+        <span class="inline-flex items-center gap-1.5">
+          <i data-lucide="map-pin" class="w-3.5 h-3.5 text-amberwarm"></i>
+          House 59, Road 7, Block F, Banani, Dhaka 1213
+        </span>
+        <span class="hidden sm:inline text-white/30">|</span>
+        <span class="inline-flex items-center gap-1.5">
+          <i data-lucide="clock" class="w-3.5 h-3.5 text-amberwarm"></i>
+          Open Daily · Café 10:00 AM – 10:00 PM · Restaurant 12:00 PM – 10:30 PM
+        </span>
+      </div>
+      <div class="flex items-center gap-3">
+        <a href="tel:+8801329673193" class="hover:text-amberwarm transition-colors inline-flex items-center gap-1">
+          <i data-lucide="phone" class="w-3.5 h-3.5"></i> +880 1329-673193
+        </a>
+        <span class="px-2 py-0.5 rounded bg-amberwarm/20 text-amberwarm font-medium">Interactive Demo</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Sticky Header -->
+  <header id="site-header" class="sticky top-0 z-40 bg-off-white/95 backdrop-blur-md border-b border-forest/10 transition-shadow">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-18 py-3 flex items-center justify-between gap-4">
+      <!-- Logo -->
+      <a href="#home" class="flex items-center gap-3 shrink-0 group">
+        <div class="w-10 h-10 rounded-full bg-forest text-cream flex items-center justify-center font-serif text-lg italic tracking-tight shadow-sm group-hover:bg-amberwarm transition-colors">
+          tự
+        </div>
+        <div>
+          <span class="font-serif text-xl sm:text-2xl font-semibold tracking-tight text-forest block leading-none">tự do</span>
+          <span class="text-[10px] uppercase tracking-[0.2em] text-charcoal/60 block mt-0.5">Restaurant &amp; Café</span>
+        </div>
+      </a>
+
+      <!-- Desktop Nav -->
+      <nav class="hidden lg:flex items-center gap-6 text-sm font-medium text-charcoal/80">
+        <a href="#home" class="nav-link hover:text-forest transition-colors">Home</a>
+        <a href="#menu" class="nav-link hover:text-forest transition-colors">Menu &amp; Order</a>
+        <a href="#brunch-drinks" class="nav-link hover:text-forest transition-colors">Café &amp; Drinks</a>
+        <a href="#about" class="nav-link hover:text-forest transition-colors">About</a>
+        <a href="#gallery" class="nav-link hover:text-forest transition-colors">Gallery</a>
+        <a href="#contact" class="nav-link hover:text-forest transition-colors">Contact</a>
+      </nav>
+
+      <!-- Header Actions -->
+      <div class="flex items-center gap-2.5 sm:gap-3">
+        <button id="open-cart-btn" type="button" class="relative inline-flex items-center gap-2 px-3.5 py-2 rounded-full border border-forest/20 bg-cream hover:bg-forest hover:text-cream text-forest text-sm font-medium transition-colors">
+          <i data-lucide="shopping-bag" class="w-4 h-4"></i>
+          <span class="hidden sm:inline">Order</span>
+          <span id="header-cart-badge" class="inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 rounded-full bg-amberwarm text-white text-xs font-semibold">0</span>
+        </button>
+        <a href="#reservations" class="hidden sm:inline-flex items-center gap-2 px-4 py-2 rounded-full bg-forest hover:bg-forest-dark text-cream text-sm font-medium shadow-sm transition-colors">
+          <i data-lucide="calendar-check" class="w-4 h-4"></i>
+          Book a Table
+        </a>
+        <button id="mobile-menu-btn" type="button" aria-label="Open navigation menu" class="lg:hidden p-2 rounded-lg border border-forest/15 text-forest hover:bg-cream">
+          <i data-lucide="menu" class="w-5 h-5"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobile-menu" class="hidden lg:hidden border-t border-forest/10 bg-off-white px-4 py-4 space-y-2">
+      <a href="#home" class="mobile-nav-link block py-2 px-3 rounded-lg hover:bg-cream font-medium">Home</a>
+      <a href="#menu" class="mobile-nav-link block py-2 px-3 rounded-lg hover:bg-cream font-medium">Menu &amp; Order Online</a>
+      <a href="#brunch-drinks" class="mobile-nav-link block py-2 px-3 rounded-lg hover:bg-cream font-medium">Café &amp; Drinks</a>
+      <a href="#about" class="mobile-nav-link block py-2 px-3 rounded-lg hover:bg-cream font-medium">About Us</a>
+      <a href="#gallery" class="mobile-nav-link block py-2 px-3 rounded-lg hover:bg-cream font-medium">Gallery</a>
+      <a href="#contact" class="mobile-nav-link block py-2 px-3 rounded-lg hover:bg-cream font-medium">Contact &amp; Hours</a>
+      <a href="#reservations" class="mobile-nav-link block py-2.5 px-3 rounded-lg bg-forest text-cream text-center font-medium mt-2">Book a Table</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO SECTION -->
+    <section id="home" class="relative min-h-[78vh] flex items-center bg-forest-dark text-cream overflow-hidden">
+      <img src="images/hero.jpg" alt="Warm evening dining room at tự do Restaurant and Café with indoor greenery" class="absolute inset-0 w-full h-full object-cover opacity-55" />
+      <div class="absolute inset-0 bg-gradient-to-r from-forest-dark/95 via-forest-dark/75 to-forest-dark/35"></div>
+      <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 lg:py-28 w-full">
+        <div class="max-w-2xl">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 backdrop-blur-sm border border-white/15 text-xs tracking-wider uppercase text-amberwarm mb-5">
+            <span>Banani, Dhaka</span>
+            <span>·</span>
+            <span>Café Downstairs · Restaurant Upstairs</span>
+          </div>
+          <h1 class="font-serif text-4xl sm:text-5xl lg:text-6xl font-semibold leading-[1.1] tracking-tight text-cream">
+            Where Food, Art, &amp; Culture Meet.
+          </h1>
+          <p class="mt-5 text-base sm:text-lg text-cream/85 leading-relaxed">
+            Named <em>tự do</em> — meaning freedom — our sanctuary in Banani brings together a sunlit artisan café downstairs and an intimate East &amp; Southeast Asian dining room upstairs, surrounded by lush greenery and live performances.
+          </p>
+          <div class="mt-8 flex flex-wrap items-center gap-3.5">
+            <a href="#menu" class="inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-amberwarm hover:bg-amberwarm/90 text-white font-medium shadow-lg transition-all">
+              <span>Explore Menu &amp; Order</span>
+              <i data-lucide="arrow-right" class="w-4 h-4"></i>
+            </a>
+            <a href="#reservations" class="inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-white/10 hover:bg-white/20 border border-white/25 text-cream font-medium backdrop-blur-sm transition-all">
+              <i data-lucide="calendar" class="w-4 h-4"></i>
+              <span>Request a Table</span>
+            </a>
+          </div>
+          <div class="mt-10 pt-6 border-t border-white/15 grid grid-cols-2 sm:grid-cols-3 gap-4 text-xs sm:text-sm text-cream/80">
+            <div>
+              <span class="block text-amberwarm font-semibold">Café &amp; Brunch</span>
+              <span>10:00 AM – 10:00 PM</span>
+            </div>
+            <div>
+              <span class="block text-amberwarm font-semibold">Restaurant</span>
+              <span>12:00 PM – 10:30 PM</span>
+            </div>
+            <div class="col-span-2 sm:col-span-1">
+              <span class="block text-amberwarm font-semibold">Location</span>
+              <span>House 59, Road 7, Block F</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TWO SPACES / SIGNATURE HIGHLIGHTS -->
+    <section class="py-16 lg:py-20 bg-cream">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid md:grid-cols-2 gap-8 items-stretch">
+          <!-- Café Downstairs -->
+          <div class="bg-off-white rounded-2xl overflow-hidden border border-forest/10 shadow-sm flex flex-col sm:flex-row">
+            <div class="sm:w-2/5 h-56 sm:h-auto shrink-0">
+              <img src="images/cafe.jpg" alt="tự do Café downstairs interior" class="w-full h-full object-cover" />
+            </div>
+            <div class="p-6 flex flex-col justify-between">
+              <div>
+                <span class="text-xs uppercase tracking-widest text-amberwarm font-semibold">Downstairs · 10 AM – 10 PM</span>
+                <h2 class="font-serif text-2xl font-semibold text-forest mt-1">The Café &amp; All-Day Brunch</h2>
+                <p class="mt-2.5 text-sm text-charcoal/75 leading-relaxed">
+                  Designed for unhurried mornings and creative afternoons. Enjoy All-Day Brunch until 6:00 PM, single-origin coffees, fresh cold-pressed detox blends, bao, and artisan desserts.
+                </p>
+              </div>
+              <div class="mt-5">
+                <button type="button" data-jump-menu="cafe" class="inline-flex items-center gap-1.5 text-sm font-semibold text-forest hover:text-amberwarm transition-colors">
+                  Browse Café Menu <i data-lucide="chevron-right" class="w-4 h-4"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Restaurant Upstairs -->
+          <div class="bg-off-white rounded-2xl overflow-hidden border border-forest/10 shadow-sm flex flex-col sm:flex-row">
+            <div class="sm:w-2/5 h-56 sm:h-auto shrink-0">
+              <img src="images/seafood.jpg" alt="East and Southeast Asian mains at tự do Restaurant" class="w-full h-full object-cover" />
+            </div>
+            <div class="p-6 flex flex-col justify-between">
+              <div>
+                <span class="text-xs uppercase tracking-widest text-amberwarm font-semibold">Upstairs · 12 PM – 10:30 PM</span>
+                <h2 class="font-serif text-2xl font-semibold text-forest mt-1">The Restaurant</h2>
+                <p class="mt-2.5 text-sm text-charcoal/75 leading-relaxed">
+                  A thoughtful collection of timeless favourites across East and Southeast Asia — from handmade dim sum and aromatic laksa to wok-seared beef, whole steamed fish, and sushi rolls.
+                </p>
+              </div>
+              <div class="mt-5">
+                <button type="button" data-jump-menu="restaurant" class="inline-flex items-center gap-1.5 text-sm font-semibold text-forest hover:text-amberwarm transition-colors">
+                  Browse Restaurant Menu <i data-lucide="chevron-right" class="w-4 h-4"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- INTERACTIVE MENU & ONLINE ORDERING SECTION -->
+    <section id="menu" class="py-16 lg:py-24 bg-off-white">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <!-- Section Header -->
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
+          <div>
+            <span class="text-xs uppercase tracking-[0.2em] text-amberwarm font-semibold">Menus &amp; Interactive Order Demo</span>
+            <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-forest mt-2">Our Complete Menu</h2>
+            <p class="mt-2 text-sm sm:text-base text-charcoal/75 max-w-2xl">
+              Explore our Restaurant (`MENU 20.08.26 v5.1`), Café (`Cafe_Menu V3.6`), and Drinks (`V2.5`) menus. All prices are in BDT (৳) and subject to 10% service charge and 5% VAT.
+            </p>
+          </div>
+          <div class="flex items-center gap-2 text-xs text-charcoal/70 bg-cream px-4 py-2.5 rounded-xl border border-forest/10">
+            <span>🌶️ Spicy</span>
+            <span class="text-charcoal/30">|</span>
+            <span>🌿 Vegetarian</span>
+            <span class="text-charcoal/30">|</span>
+            <span>+10% Service &amp; 5% VAT</span>
+          </div>
+        </div>
+
+        <!-- Menu Switcher Tabs + Search + Dietary Filters -->
+        <div class="bg-cream/80 p-4 sm:p-5 rounded-2xl border border-forest/10 mb-8 space-y-4">
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+            <!-- Main Menu Tabs -->
+            <div class="flex flex-wrap gap-2" role="tablist" aria-label="Menu sections">
+              <button type="button" data-menu-tab="all" class="menu-tab-btn px-4 py-2 rounded-full text-sm font-medium transition-colors bg-forest text-cream">All Menus</button>
+              <button type="button" data-menu-tab="restaurant" class="menu-tab-btn px-4 py-2 rounded-full text-sm font-medium transition-colors bg-white text-charcoal hover:bg-forest/10">Restaurant Menu</button>
+              <button type="button" data-menu-tab="cafe" class="menu-tab-btn px-4 py-2 rounded-full text-sm font-medium transition-colors bg-white text-charcoal hover:bg-forest/10">Café Menu</button>
+              <button type="button" data-menu-tab="drinks" class="menu-tab-btn px-4 py-2 rounded-full text-sm font-medium transition-colors bg-white text-charcoal hover:bg-forest/10">Drinks Menu</button>
+            </div>
+
+            <!-- Search & Dietary Filter -->
+            <div class="flex flex-wrap sm:flex-nowrap items-center gap-2.5">
+              <div class="relative flex-1 sm:w-64">
+                <i data-lucide="search" class="w-4 h-4 text-charcoal/45 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+                <input id="menu-search" type="search" placeholder="Search dishes, ingredients..." class="w-full pl-9 pr-3 py-2 rounded-full bg-white border border-forest/15 text-sm focus:outline-none focus:border-forest" />
+              </div>
+              <button id="filter-spicy-btn" type="button" class="px-3.5 py-2 rounded-full text-xs font-medium bg-white border border-forest/15 text-charcoal hover:border-amberwarm transition-colors whitespace-nowrap">
+                🌶️ Spicy
+              </button>
+              <button id="filter-veg-btn" type="button" class="px-3.5 py-2 rounded-full text-xs font-medium bg-white border border-forest/15 text-charcoal hover:border-forest transition-colors whitespace-nowrap">
+                🌿 Vegetarian
+              </button>
+            </div>
+          </div>
+
+          <!-- Dynamic Category Pills -->
+          <div id="category-pills" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1"></div>
+        </div>
+
+        <!-- Menu Results Count -->
+        <div class="flex items-center justify-between mb-5 text-sm text-charcoal/70">
+          <span id="menu-count-label">Showing all dishes</span>
+          <button id="reset-filters-btn" type="button" class="hidden text-amberwarm font-medium hover:underline">Reset filters</button>
+        </div>
+
+        <!-- Menu Grid -->
+        <div id="menu-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+
+        <!-- Empty Search State -->
+        <div id="menu-empty" class="hidden text-center py-16 bg-cream/50 rounded-2xl border border-forest/10">
+          <p class="font-serif text-xl text-forest">No matching dishes found</p>
+          <p class="text-sm text-charcoal/70 mt-1">Try clearing your search or switching menu categories.</p>
+          <button id="empty-reset-btn" type="button" class="mt-4 px-5 py-2 rounded-full bg-forest text-cream text-sm font-medium">Show All Items</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- CAFÉ BRUNCH & HOUSE-CRAFTED DRINKS FEATURE -->
+    <section id="brunch-drinks" class="py-16 lg:py-24 bg-forest text-cream">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-2 gap-12 items-center">
+        <!-- Brunch Feature -->
+        <div class="space-y-6">
+          <span class="text-xs uppercase tracking-[0.2em] text-amberwarm font-semibold">Café Downstairs · 10:00 AM – 6:00 PM</span>
+          <h2 class="font-serif text-3xl sm:text-4xl font-semibold leading-tight">All-Day Brunch &amp; House-Crafted Botanicals</h2>
+          <p class="text-cream/85 leading-relaxed">
+            From Turkish Eggs and Salmon Eggs Benedict to fluffy Pancakes with maple syrup and peanut butter, our downstairs café serves brunch all day until 6:00 PM. Pair your plate with our mocktails — where every syrup and extract is crafted in-house, never pre-made.
+          </p>
+          <div class="grid sm:grid-cols-2 gap-4 pt-2">
+            <div class="p-4 rounded-xl bg-white/5 border border-white/10">
+              <h3 class="font-serif text-lg text-amberwarm">House-Crafted Mocktails</h3>
+              <p class="text-xs text-cream/75 mt-1">Cinnamon Sour, Sweet Chili Melon, Guava Sour Martini, Garden of Zest &amp; more — ৳350</p>
+            </div>
+            <div class="p-4 rounded-xl bg-white/5 border border-white/10">
+              <h3 class="font-serif text-lg text-amberwarm">No-Added-Sugar Detox</h3>
+              <p class="text-xs text-cream/75 mt-1">Radiance, Flow, Renew, Pulse &amp; Cleanse cold-pressed blends — ৳380</p>
+            </div>
+          </div>
+          <div class="flex flex-wrap gap-3 pt-2">
+            <button type="button" data-jump-menu="cafe" class="px-5 py-2.5 rounded-full bg-amberwarm hover:bg-amberwarm/90 text-white text-sm font-medium transition-colors">
+              Order Café Brunch
+            </button>
+            <button type="button" data-jump-menu="drinks" class="px-5 py-2.5 rounded-full bg-white/10 hover:bg-white/20 border border-white/20 text-cream text-sm font-medium transition-colors">
+              Explore Drinks Menu
+            </button>
+          </div>
+        </div>
+
+        <!-- Visual Pair -->
+        <div class="grid grid-cols-2 gap-4">
+          <div class="rounded-2xl overflow-hidden shadow-xl border border-white/10">
+            <img src="images/brunch.jpg" alt="All-Day Brunch at tự do Café" class="w-full h-64 sm:h-72 object-cover" />
+          </div>
+          <div class="rounded-2xl overflow-hidden shadow-xl border border-white/10 mt-6">
+            <img src="images/drinks.jpg" alt="House-crafted mocktails at tự do" class="w-full h-64 sm:h-72 object-cover" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT US SECTION -->
+    <section id="about" class="py-16 lg:py-24 bg-cream">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-12 gap-10 items-center">
+        <div class="lg:col-span-5">
+          <div class="rounded-2xl overflow-hidden shadow-lg border border-forest/10">
+            <img src="images/dimsum.jpg" alt="Handmade dim sum and laksa bisque at tự do" class="w-full h-80 lg:h-[420px] object-cover" />
+          </div>
+        </div>
+        <div class="lg:col-span-7 space-y-5">
+          <span class="text-xs uppercase tracking-[0.2em] text-amberwarm font-semibold">Our Story &amp; Philosophy</span>
+          <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-forest">A Sanctuary for Food, Art &amp; Conversation</h2>
+          <p class="text-charcoal/80 leading-relaxed">
+            At <strong>tự do</strong> (meaning <em>freedom</em>), we treat food as an art form meant to evoke emotion and spark connection. Our menu brings together timeless favourites from across East and Southeast Asia alongside comforting café classics.
+          </p>
+          <p class="text-charcoal/80 leading-relaxed">
+            Whether you drop into our downstairs café for a morning espresso and brunch or head upstairs for an intimate dinner with live performances and greenery-filled outdoor seating, every corner is designed for unhurried, conversation-friendly moments in Banani.
+          </p>
+          <div class="grid sm:grid-cols-3 gap-4 pt-3">
+            <div class="bg-off-white p-4 rounded-xl border border-forest/10">
+              <i data-lucide="utensils" class="w-5 h-5 text-amberwarm mb-2"></i>
+              <h3 class="font-semibold text-sm text-forest">East &amp; SE Asian</h3>
+              <p class="text-xs text-charcoal/70 mt-1">Dim sum, laksa, pho, sushi, wok-seared mains &amp; curries.</p>
+            </div>
+            <div class="bg-off-white p-4 rounded-xl border border-forest/10">
+              <i data-lucide="music" class="w-5 h-5 text-amberwarm mb-2"></i>
+              <h3 class="font-semibold text-sm text-forest">Live Performances</h3>
+              <p class="text-xs text-charcoal/70 mt-1">Intimate ambience crafted for evening dining and culture.</p>
+            </div>
+            <div class="bg-off-white p-4 rounded-xl border border-forest/10">
+              <i data-lucide="trees" class="w-5 h-5 text-amberwarm mb-2"></i>
+              <h3 class="font-semibold text-sm text-forest">Outdoor Greenery</h3>
+              <p class="text-xs text-charcoal/70 mt-1">Lush outdoor spaces in the heart of Banani, Dhaka.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- GALLERY WITH LIGHTBOX -->
+    <section id="gallery" class="py-16 lg:py-24 bg-off-white">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+          <div>
+            <span class="text-xs uppercase tracking-[0.2em] text-amberwarm font-semibold">Visual Showcase</span>
+            <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-forest mt-1">Inside tự do &amp; On the Table</h2>
+            <p class="text-xs text-charcoal/60 mt-1">Representative preview imagery for this website redesign proposal.</p>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <button type="button" data-gallery-filter="all" class="gallery-filter-btn px-4 py-1.5 rounded-full text-xs font-medium bg-forest text-cream">All</button>
+            <button type="button" data-gallery-filter="space" class="gallery-filter-btn px-4 py-1.5 rounded-full text-xs font-medium bg-cream text-charcoal hover:bg-forest/10">Spaces</button>
+            <button type="button" data-gallery-filter="food" class="gallery-filter-btn px-4 py-1.5 rounded-full text-xs font-medium bg-cream text-charcoal hover:bg-forest/10">Food &amp; Brunch</button>
+            <button type="button" data-gallery-filter="drinks" class="gallery-filter-btn px-4 py-1.5 rounded-full text-xs font-medium bg-cream text-charcoal hover:bg-forest/10">Drinks</button>
+          </div>
+        </div>
+
+        <div id="gallery-grid" class="grid grid-cols-2 md:grid-cols-4 gap-4"></div>
+      </div>
+    </section>
+
+    <!-- TABLE RESERVATION SECTION -->
+    <section id="reservations" class="py-16 lg:py-24 bg-cream">
+      <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="bg-off-white rounded-3xl border border-forest/10 shadow-md p-6 sm:p-10">
+          <div class="text-center max-w-xl mx-auto mb-8">
+            <span class="text-xs uppercase tracking-[0.2em] text-amberwarm font-semibold">Reservations</span>
+            <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-forest mt-2">Request a Table</h2>
+            <p class="text-sm text-charcoal/75 mt-2">
+              Plan a morning coffee downstairs, an all-day brunch, or an evening dinner upstairs. Table requests are subject to confirmation by our team.
+            </p>
+          </div>
+
+          <form id="reservation-form" class="space-y-5" novalidate>
+            <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+              <div>
+                <label for="res-date" class="block text-xs font-semibold uppercase tracking-wider text-charcoal/70 mb-1.5">Date *</label>
+                <input id="res-date" type="date" required class="w-full px-3.5 py-2.5 rounded-xl border border-forest/20 bg-white text-sm focus:outline-none focus:border-forest" />
+              </div>
+              <div>
+                <label for="res-time" class="block text-xs font-semibold uppercase tracking-wider text-charcoal/70 mb-1.5">Time *</label>
+                <select id="res-time" required class="w-full px-3.5 py-2.5 rounded-xl border border-forest/20 bg-white text-sm focus:outline-none focus:border-forest">
+                  <option value="">Select time</option>
+                  <option>10:30 AM (Café)</option>
+                  <option>12:00 PM</option>
+                  <option>1:30 PM</option>
+                  <option>3:00 PM</option>
+                  <option>5:30 PM</option>
+                  <option>7:00 PM</option>
+                  <option>8:30 PM</option>
+                  <option>9:30 PM</option>
+                </select>
+              </div>
+              <div>
+                <label for="res-guests" class="block text-xs font-semibold uppercase tracking-wider text-charcoal/70 mb-1.5">Party Size *</label>
+                <select id="res-guests" required class="w-full px-3.5 py-2.5 rounded-xl border border-forest/20 bg-white text-sm focus:outline-none focus:border-forest">
+                  <option value="2">2 Guests</option>
+                  <option value="1">1 Guest</option>
+                  <option value="3">3 Guests</option>
+                  <option value="4">4 Guests</option>
+                  <option value="6">6 Guests</option>
+                  <option value="8">8+ Guests</option>
+                </select>
+              </div>
+              <div>
+                <label for="res-area" class="block text-xs font-semibold uppercase tracking-wider text-charcoal/70 mb-1.5">Seating Preference</label>
+                <select id="res-area" class="w-full px-3.5 py-2.5 rounded-xl border border-forest/20 bg-white text-sm focus:outline-none focus:border-forest">
+                  <option>Restaurant Upstairs</option>
+                  <option>Café Downstairs</option>
+                  <option>Outdoor Greenery</option>
+                  <option>No Preference</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="grid sm:grid-cols-3 gap-4">
+              <div>
+                <label for="res-name" class="block text-xs font-semibold uppercase tracking-wider text-charcoal/70 mb-1.5">Full Name *</label>
+                <input id="res-name" type="text" required placeholder="e.g., Nadia Rahman" class="w-full px-3.5 py-2.5 rounded-xl border border-forest/20 bg-white text-sm focus:outline-none focus:border-forest" />
+              </div>
+              <div>
+                <label for="res-email" class="block text-xs font-semibold uppercase tracking-wider text-charcoal/70 mb-1.5">Email *</label>
+                <input id="res-email" type="email" required placeholder="you@example.com" class="w-full px-3.5 py-2.5 rounded-xl border border-forest/20 bg-white text-sm focus:outline-none focus:border-forest" />
+              </div>
+              <div>
+                <label for="res-phone" class="block text-xs font-semibold uppercase tracking-wider text-charcoal/70 mb-1.5">Phone *</label>
+                <input id="res-phone" type="tel" required placeholder="+880 1XXX-XXXXXX" class="w-full px-3.5 py-2.5 rounded-xl border border-forest/20 bg-white text-sm focus:outline-none focus:border-forest" />
+              </div>
+            </div>
+
+            <div class="grid sm:grid-cols-2 gap-4">
+              <div>
+                <label for="res-occasion" class="block text-xs font-semibold uppercase tracking-wider text-charcoal/70 mb-1.5">Occasion (Optional)</label>
+                <input id="res-occasion" type="text" placeholder="Birthday, anniversary, casual dinner..." class="w-full px-3.5 py-2.5 rounded-xl border border-forest/20 bg-white text-sm focus:outline-none focus:border-forest" />
+              </div>
+              <div>
+                <label for="res-notes" class="block text-xs font-semibold uppercase tracking-wider text-charcoal/70 mb-1.5">Message / Dietary Notes (Optional)</label>
+                <input id="res-notes" type="text" placeholder="Allergies, seating request, high chair..." class="w-full px-3.5 py-2.5 rounded-xl border border-forest/20 bg-white text-sm focus:outline-none focus:border-forest" />
+              </div>
+            </div>
+
+            <div id="res-error" class="hidden p-3 rounded-xl bg-burgundy/10 border border-burgundy/25 text-burgundy text-sm"></div>
+
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-2">
+              <p class="text-xs text-charcoal/65">Interactive UI preview — submitting simulates a booking request locally.</p>
+              <button type="submit" class="px-7 py-3.5 rounded-full bg-forest hover:bg-forest-dark text-cream font-medium shadow-sm transition-colors">
+                Request Booking
+              </button>
+            </div>
+          </form>
+
+          <!-- Reservation Demo Confirmation -->
+          <div id="res-confirmation" class="hidden fade-in text-center py-6 space-y-4">
+            <div class="w-14 h-14 rounded-full bg-forest/10 text-forest flex items-center justify-center mx-auto">
+              <i data-lucide="check-circle-2" class="w-8 h-8"></i>
+            </div>
+            <h3 class="font-serif text-2xl font-semibold text-forest">Booking Request Previewed</h3>
+            <div class="inline-block px-4 py-2 rounded-xl bg-amberwarm/15 border border-amberwarm/30 text-sm font-medium text-charcoal">
+              Demo only — this request has not been sent and your table is not reserved.
+            </div>
+            <div id="res-summary-box" class="max-w-md mx-auto text-left bg-cream p-4 rounded-xl border border-forest/10 text-sm space-y-1"></div>
+            <button id="res-reset-btn" type="button" class="px-6 py-2.5 rounded-full border border-forest text-forest hover:bg-forest hover:text-cream text-sm font-medium transition-colors">
+              Make Another Demo Request
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT & HOURS SECTION -->
+    <section id="contact" class="py-16 lg:py-24 bg-off-white border-t border-forest/10">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-12 gap-10">
+        <!-- Info & Hours -->
+        <div class="lg:col-span-6 space-y-6">
+          <div>
+            <span class="text-xs uppercase tracking-[0.2em] text-amberwarm font-semibold">Visit Us</span>
+            <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-forest mt-1">Location, Hours &amp; Contact</h2>
+          </div>
+
+          <div class="bg-cream p-6 rounded-2xl border border-forest/10 space-y-4 text-sm">
+            <div class="flex items-start gap-3">
+              <i data-lucide="map-pin" class="w-5 h-5 text-amberwarm shrink-0 mt-0.5"></i>
+              <div>
+                <p class="font-semibold text-forest">Address</p>
+                <p class="text-charcoal/80">House 59, Road 7, Block F, Banani, Dhaka 1213, Bangladesh</p>
+                <a href="https://www.google.com/maps/search/?api=1&query=tu+do+restaurant+banani" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-amberwarm font-medium hover:underline mt-1">
+                  Open in Google Maps <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+                </a>
+              </div>
+            </div>
+            <div class="flex items-start gap-3">
+              <i data-lucide="phone" class="w-5 h-5 text-amberwarm shrink-0 mt-0.5"></i>
+              <div>
+                <p class="font-semibold text-forest">Phone</p>
+                <a href="tel:+8801329673193" class="text-charcoal/80 hover:text-forest">+880 1329-673193</a>
+              </div>
+            </div>
+            <div class="flex items-start gap-3">
+              <i data-lucide="mail" class="w-5 h-5 text-amberwarm shrink-0 mt-0.5"></i>
+              <div>
+                <p class="font-semibold text-forest">Email</p>
+                <a href="mailto:contact@tudodhaka.com" class="text-charcoal/80 hover:text-forest">contact@tudodhaka.com</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="bg-cream p-6 rounded-2xl border border-forest/10">
+            <h3 class="font-serif text-xl font-semibold text-forest mb-3">Opening Hours (Open Every Day)</h3>
+            <div class="space-y-2.5 text-sm">
+              <div class="flex justify-between py-1.5 border-b border-forest/10">
+                <span class="font-medium">Café (Downstairs)</span>
+                <span class="text-charcoal/80">10:00 AM – 10:00 PM</span>
+              </div>
+              <div class="flex justify-between py-1.5 border-b border-forest/10">
+                <span class="font-medium">All-Day Brunch</span>
+                <span class="text-charcoal/80">10:00 AM – 6:00 PM</span>
+              </div>
+              <div class="flex justify-between py-1.5">
+                <span class="font-medium">Restaurant (Upstairs)</span>
+                <span class="text-charcoal/80">12:00 PM – 10:30 PM</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Contact Message Form (Demo) -->
+        <div class="lg:col-span-6">
+          <div class="bg-cream p-6 sm:p-8 rounded-2xl border border-forest/10 h-full flex flex-col justify-between">
+            <div>
+              <h3 class="font-serif text-2xl font-semibold text-forest">Send an Inquiry</h3>
+              <p class="text-sm text-charcoal/75 mt-1">Questions about group dining, dietary needs, or live music evenings? Send a demo message below.</p>
+              <form id="contact-form" class="mt-6 space-y-4" novalidate>
+                <div class="grid sm:grid-cols-2 gap-4">
+                  <div>
+                    <label for="c-name" class="block text-xs font-semibold uppercase tracking-wider text-charcoal/70 mb-1">Your Name *</label>
+                    <input id="c-name" type="text" required class="w-full px-3.5 py-2.5 rounded-xl border border-forest/20 bg-white text-sm focus:outline-none focus:border-forest" />
+                  </div>
+                  <div>
+                    <label for="c-email" class="block text-xs font-semibold uppercase tracking-wider text-charcoal/70 mb-1">Email *</label>
+                    <input id="c-email" type="email" required class="w-full px-3.5 py-2.5 rounded-xl border border-forest/20 bg-white text-sm focus:outline-none focus:border-forest" />
+                  </div>
+                </div>
+                <div>
+                  <label for="c-message" class="block text-xs font-semibold uppercase tracking-wider text-charcoal/70 mb-1">Message *</label>
+                  <textarea id="c-message" rows="4" required class="w-full px-3.5 py-2.5 rounded-xl border border-forest/20 bg-white text-sm focus:outline-none focus:border-forest" placeholder="How can we help?"></textarea>
+                </div>
+                <div id="contact-feedback" class="hidden p-3 rounded-xl text-sm"></div>
+                <button type="submit" class="w-full sm:w-auto px-6 py-3 rounded-full bg-forest hover:bg-forest-dark text-cream text-sm font-medium transition-colors">
+                  Send Demo Message
+                </button>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="bg-forest-dark text-cream/85 py-12 border-t border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid sm:grid-cols-2 lg:grid-cols-4 gap-8 text-sm">
+      <div>
+        <span class="font-serif text-2xl font-semibold text-cream">tự do</span>
+        <p class="text-xs uppercase tracking-[0.2em] text-amberwarm mt-0.5">Restaurant &amp; Café</p>
+        <p class="mt-3 text-xs text-cream/70 leading-relaxed">
+          Where food, art, and culture meet. A café downstairs and an East &amp; Southeast Asian restaurant upstairs in Banani, Dhaka.
+        </p>
+      </div>
+      <div>
+        <h4 class="font-semibold text-cream mb-3">Explore</h4>
+        <ul class="space-y-2 text-xs text-cream/75">
+          <li><a href="#home" class="hover:text-amberwarm">Home</a></li>
+          <li><a href="#menu" class="hover:text-amberwarm">Menu &amp; Order Online</a></li>
+          <li><a href="#brunch-drinks" class="hover:text-amberwarm">Café &amp; Drinks</a></li>
+          <li><a href="#about" class="hover:text-amberwarm">About Us</a></li>
+          <li><a href="#gallery" class="hover:text-amberwarm">Gallery</a></li>
+          <li><a href="#reservations" class="hover:text-amberwarm">Reservations</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="font-semibold text-cream mb-3">Contact</h4>
+        <ul class="space-y-2 text-xs text-cream/75">
+          <li>House 59, Road 7, Block F, Banani, Dhaka 1213</li>
+          <li><a href="tel:+8801329673193" class="hover:text-amberwarm">+880 1329-673193</a></li>
+          <li><a href="mailto:contact@tudodhaka.com" class="hover:text-amberwarm">contact@tudodhaka.com</a></li>
+          <li><a href="https://www.google.com/maps/search/?api=1&query=tu+do+restaurant+banani" target="_blank" rel="noopener noreferrer" class="text-amberwarm hover:underline">Directions on Google Maps</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="font-semibold text-cream mb-3">Demo &amp; Menu Notice</h4>
+        <p class="text-xs text-cream/70 leading-relaxed">
+          This is a frontend website proposal demo for tự do Restaurant &amp; Café. Online ordering, payments, and reservations are simulated locally; no real transactions or bookings occur. Menu prices (৳) are subject to 10% service charge and 5% VAT.
+        </p>
+      </div>
+    </div>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-10 pt-6 border-t border-white/10 flex flex-col sm:flex-row justify-between items-center gap-3 text-xs text-cream/55">
+      <span>tự do Restaurant &amp; Café — Banani, Dhaka</span>
+      <button id="back-to-top" type="button" class="inline-flex items-center gap-1 text-cream/80 hover:text-amberwarm">
+        Back to top <i data-lucide="arrow-up" class="w-3.5 h-3.5"></i>
+      </button>
+    </div>
+  </footer>
+
+  <!-- ITEM DETAIL MODAL -->
+  <div id="item-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm" role="dialog" aria-modal="true">
+    <div class="bg-off-white rounded-3xl max-w-lg w-full overflow-hidden shadow-2xl border border-forest/15 fade-in">
+      <div class="relative h-56 sm:h-64">
+        <img id="modal-img" src="" alt="" class="w-full h-full object-cover" />
+        <button id="close-item-modal" type="button" aria-label="Close dish details" class="absolute top-3 right-3 w-9 h-9 rounded-full bg-black/55 text-white flex items-center justify-center hover:bg-black/75">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <div class="p-6 space-y-4">
+        <div class="flex items-start justify-between gap-4">
+          <div>
+            <span id="modal-category" class="text-xs uppercase tracking-wider text-amberwarm font-semibold"></span>
+            <h3 id="modal-title" class="font-serif text-2xl font-semibold text-forest mt-0.5"></h3>
+          </div>
+          <span id="modal-price" class="font-serif text-xl font-semibold text-forest shrink-0"></span>
+        </div>
+        <div id="modal-badges" class="flex flex-wrap gap-1.5"></div>
+        <p id="modal-desc" class="text-sm text-charcoal/80 leading-relaxed"></p>
+        <div>
+          <label for="modal-note" class="block text-xs font-semibold uppercase tracking-wider text-charcoal/70 mb-1">Special Instructions / Allergy Note</label>
+          <input id="modal-note" type="text" placeholder="e.g., Less spicy, no peanuts (inform staff for allergies)" class="w-full px-3.5 py-2 rounded-xl border border-forest/20 bg-white text-sm focus:outline-none focus:border-forest" />
+        </div>
+        <div class="flex items-center justify-between gap-4 pt-2">
+          <div class="inline-flex items-center border border-forest/20 rounded-full bg-white">
+            <button id="modal-qty-minus" type="button" class="w-9 h-9 flex items-center justify-center text-forest hover:bg-cream rounded-l-full font-semibold">−</button>
+            <span id="modal-qty" class="w-8 text-center text-sm font-semibold">1</span>
+            <button id="modal-qty-plus" type="button" class="w-9 h-9 flex items-center justify-center text-forest hover:bg-cream rounded-r-full font-semibold">+</button>
+          </div>
+          <button id="modal-add-btn" type="button" class="flex-1 py-3 px-6 rounded-full bg-forest hover:bg-forest-dark text-cream font-medium text-sm transition-colors">
+            Add to Order
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CART DRAWER -->
+  <div id="cart-drawer" class="hidden fixed inset-0 z-50 flex justify-end bg-black/50 backdrop-blur-sm">
+    <div class="bg-off-white w-full max-w-md h-full flex flex-col shadow-2xl">
+      <div class="p-5 border-b border-forest/10 flex items-center justify-between bg-cream">
+        <div>
+          <h3 class="font-serif text-xl font-semibold text-forest">Your Order Basket</h3>
+          <p class="text-xs text-charcoal/65">Demo frontend basket — no live order transmission</p>
+        </div>
+        <button id="close-cart-btn" type="button" aria-label="Close cart" class="p-2 rounded-full hover:bg-forest/10 text-forest">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <div id="cart-items-container" class="flex-1 overflow-y-auto p-5 space-y-3"></div>
+
+      <div id="cart-footer" class="p-5 border-t border-forest/10 bg-cream space-y-3">
+        <div class="space-y-1.5 text-sm">
+          <div class="flex justify-between text-charcoal/75">
+            <span>Subtotal</span>
+            <span id="cart-subtotal">৳0</span>
+          </div>
+          <div class="flex justify-between text-charcoal/75">
+            <span>Service Charge (10%)</span>
+            <span id="cart-service">৳0</span>
+          </div>
+          <div class="flex justify-between text-charcoal/75">
+            <span>VAT (5%)</span>
+            <span id="cart-vat">৳0</span>
+          </div>
+          <div class="flex justify-between font-semibold text-base text-forest pt-2 border-t border-forest/10">
+            <span>Estimated Total</span>
+            <span id="cart-total">৳0</span>
+          </div>
+        </div>
+        <button id="proceed-checkout-btn" type="button" class="w-full py-3.5 rounded-full bg-amberwarm hover:bg-amberwarm/90 text-white font-medium text-sm shadow-sm transition-colors">
+          Proceed to Checkout
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MULTI-STEP CHECKOUT MODAL -->
+  <div id="checkout-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/65 backdrop-blur-sm overflow-y-auto" role="dialog" aria-modal="true">
+    <div class="bg-off-white rounded-3xl max-w-3xl w-full max-h-[92vh] overflow-y-auto shadow-2xl border border-forest/15 my-auto">
+      <!-- Checkout Header & Step Indicator -->
+      <div class="sticky top-0 z-10 bg-cream px-6 py-4 border-b border-forest/10 flex items-center justify-between">
+        <div>
+          <h3 class="font-serif text-xl sm:text-2xl font-semibold text-forest">Online Order Checkout</h3>
+          <div class="flex items-center gap-2 text-xs mt-1 text-charcoal/70">
+            <span id="step-ind-2" class="font-semibold text-forest">1. Details &amp; Fulfilment</span>
+            <span>→</span>
+            <span id="step-ind-3">2. Payment (Demo)</span>
+            <span>→</span>
+            <span id="step-ind-4">3. Confirmation</span>
+          </div>
+        </div>
+        <button id="close-checkout-btn" type="button" aria-label="Close checkout" class="p-2 rounded-full hover:bg-forest/10 text-forest">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <div class="p-6 sm:p-8">
+        <!-- STEP 2: DETAILS & FULFILMENT -->
+        <form id="checkout-details-form" class="space-y-6" novalidate>
+          <div class="p-3.5 rounded-xl bg-amberwarm/10 border border-amberwarm/25 text-xs text-charcoal/85">
+            <strong>Proposal Note:</strong> Fulfilment choices (Dine-in, Pickup, Delivery) are visual demo options. Please confirm directly with tự do Restaurant &amp; Café which online ordering or delivery channels are active.
+          </div>
+
+          <!-- Fulfilment Choice -->
+          <div>
+            <label class="block text-xs font-semibold uppercase tracking-wider text-charcoal/70 mb-2">Order Fulfilment (Demo Option)</label>
+            <div class="grid grid-cols-3 gap-3">
+              <button type="button" data-fulfilment="dine-in" class="fulfilment-btn p-3 rounded-xl border-2 border-forest bg-forest/5 text-center text-sm font-medium text-forest">
+                <i data-lucide="utensils" class="w-4 h-4 mx-auto mb-1"></i> Dine-In
+              </button>
+              <button type="button" data-fulfilment="pickup" class="fulfilment-btn p-3 rounded-xl border border-forest/20 bg-white text-center text-sm font-medium text-charcoal">
+                <i data-lucide="shopping-bag" class="w-4 h-4 mx-auto mb-1"></i> Pickup
+              </button>
+              <button type="button" data-fulfilment="delivery" class="fulfilment-btn p-3 rounded-xl border border-forest/20 bg-white text-center text-sm font-medium text-charcoal">
+                <i data-lucide="bike" class="w-4 h-4 mx-auto mb-1"></i> Delivery
+              </button>
+            </div>
+          </div>
+
+          <!-- Customer Details -->
+          <div class="grid sm:grid-cols-3 gap-4">
+            <div>
+              <label for="co-name" class="block text-xs font-semibold uppercase tracking-wider text-charcoal/70 mb-1">Full Name *</label>
+              <input id="co-name" type="text" required placeholder="Full Name" class="w-full px-3.5 py-2.5 rounded-xl border border-forest/20 bg-white text-sm focus:outline-none focus:border-forest" />
+            </div>
+            <div>
+              <label for="co-email" class="block text-xs font-semibold uppercase tracking-wider text-charcoal/70 mb-1">Email *</label>
+              <input id="co-email" type="email" required placeholder="you@example.com" class="w-full px-3.5 py-2.5 rounded-xl border border-forest/20 bg-white text-sm focus:outline-none focus:border-forest" />
+            </div>
+            <div>
+              <label for="co-phone" class="block text-xs font-semibold uppercase tracking-wider text-charcoal/70 mb-1">Phone *</label>
+              <input id="co-phone" type="tel" required placeholder="+880 1XXX-XXXXXX" class="w-full px-3.5 py-2.5 rounded-xl border border-forest/20 bg-white text-sm focus:outline-none focus:border-forest" />
+            </div>
+          </div>
+
+          <!-- Scheduling -->
+          <div class="grid sm:grid-cols-2 gap-4">
+            <div>
+              <label for="co-timing" class="block text-xs font-semibold uppercase tracking-wider text-charcoal/70 mb-1">Preferred Time</label>
+              <select id="co-timing" class="w-full px-3.5 py-2.5 rounded-xl border border-forest/20 bg-white text-sm focus:outline-none focus:border-forest">
+                <option value="asap">As Soon As Possible (Demo)</option>
+                <option value="scheduled">Schedule for Later Today</option>
+              </select>
+            </div>
+            <div id="co-scheduled-wrap" class="hidden">
+              <label for="co-time-slot" class="block text-xs font-semibold uppercase tracking-wider text-charcoal/70 mb-1">Select Time Slot</label>
+              <input id="co-time-slot" type="time" value="19:30" class="w-full px-3.5 py-2.5 rounded-xl border border-forest/20 bg-white text-sm focus:outline-none focus:border-forest" />
+            </div>
+          </div>
+
+          <!-- Conditional Delivery Address -->
+          <div id="co-delivery-fields" class="hidden space-y-3 p-4 rounded-2xl bg-cream border border-forest/10">
+            <p class="text-xs font-semibold uppercase tracking-wider text-forest">Delivery Address (Demo)</p>
+            <div class="grid sm:grid-cols-2 gap-3">
+              <input id="co-street" type="text" placeholder="House / Road / Street *" class="w-full px-3.5 py-2 rounded-xl border border-forest/20 bg-white text-sm" />
+              <input id="co-flat" type="text" placeholder="Apartment / Floor (Optional)" class="w-full px-3.5 py-2 rounded-xl border border-forest/20 bg-white text-sm" />
+              <input id="co-area" type="text" placeholder="Area (e.g., Banani, Gulshan) *" class="w-full px-3.5 py-2 rounded-xl border border-forest/20 bg-white text-sm" />
+              <input id="co-del-notes" type="text" placeholder="Delivery instructions" class="w-full px-3.5 py-2 rounded-xl border border-forest/20 bg-white text-sm" />
+            </div>
+          </div>
+
+          <!-- Allergy & Order Notes -->
+          <div>
+            <label for="co-allergy" class="block text-xs font-semibold uppercase tracking-wider text-charcoal/70 mb-1">Order &amp; Allergy Notes</label>
+            <textarea id="co-allergy" rows="2" placeholder="Note any allergies or dietary preferences. Reminder: please inform restaurant staff directly about allergies." class="w-full px-3.5 py-2 rounded-xl border border-forest/20 bg-white text-sm focus:outline-none focus:border-forest"></textarea>
+          </div>
+
+          <!-- Compact Order Summary -->
+          <div id="co-summary-panel" class="p-4 rounded-2xl bg-cream border border-forest/10 text-sm space-y-2"></div>
+
+          <div id="co-details-error" class="hidden p-3 rounded-xl bg-burgundy/10 text-burgundy text-sm"></div>
+
+          <div class="flex items-center justify-between gap-3 pt-2">
+            <button id="co-edit-basket-btn" type="button" class="px-5 py-2.5 rounded-full border border-forest/25 text-forest text-sm font-medium hover:bg-cream">
+              ← Edit Basket
+            </button>
+            <button type="submit" class="px-7 py-3 rounded-full bg-forest hover:bg-forest-dark text-cream text-sm font-medium">
+              Continue to Payment →
+            </button>
+          </div>
+        </form>
+
+        <!-- STEP 3: DEMO PAYMENT -->
+        <form id="checkout-payment-form" class="hidden space-y-6" novalidate>
+          <div class="p-4 rounded-xl bg-amberwarm/15 border border-amberwarm/35 text-sm text-charcoal flex items-start gap-3">
+            <i data-lucide="shield-alert" class="w-5 h-5 text-amberwarm shrink-0 mt-0.5"></i>
+            <div>
+              <strong class="block">Demo payment — no real charge will be made</strong>
+              <span class="text-xs text-charcoal/80">This payment interface is a visual prototype only. Do not enter real card numbers; no data is stored or transmitted.</span>
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-xs font-semibold uppercase tracking-wider text-charcoal/70 mb-2">Select Payment Method (Demo)</label>
+            <div class="grid sm:grid-cols-3 gap-3">
+              <button type="button" data-pay="card" class="pay-method-btn p-3.5 rounded-xl border-2 border-forest bg-forest/5 text-left text-sm font-medium text-forest">
+                <i data-lucide="credit-card" class="w-4 h-4 mb-1"></i>
+                <span class="block">Credit / Debit Card</span>
+              </button>
+              <button type="button" data-pay="wallet" class="pay-method-btn p-3.5 rounded-xl border border-forest/20 bg-white text-left text-sm font-medium text-charcoal">
+                <i data-lucide="smartphone" class="w-4 h-4 mb-1"></i>
+                <span class="block">Mobile Wallet (Demo)</span>
+              </button>
+              <button type="button" data-pay="venue" class="pay-method-btn p-3.5 rounded-xl border border-forest/20 bg-white text-left text-sm font-medium text-charcoal">
+                <i data-lucide="banknote" class="w-4 h-4 mb-1"></i>
+                <span class="block">Pay at Venue (Demo)</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Fake Card UI -->
+          <div id="pay-card-fields" class="p-5 rounded-2xl bg-cream border border-forest/10 space-y-4">
+            <div class="grid sm:grid-cols-2 gap-4">
+              <div class="sm:col-span-2">
+                <label for="pay-holder" class="block text-xs font-semibold uppercase tracking-wider text-charcoal/70 mb-1">Cardholder Name (Demo)</label>
+                <input id="pay-holder" type="text" value="Demo Guest" class="w-full px-3.5 py-2.5 rounded-xl border border-forest/20 bg-white text-sm" />
+              </div>
+              <div class="sm:col-span-2">
+                <label for="pay-number" class="block text-xs font-semibold uppercase tracking-wider text-charcoal/70 mb-1">Demo Card Number (Fake Placeholder)</label>
+                <input id="pay-number" type="text" value="0000 0000 0000 0000" class="w-full px-3.5 py-2.5 rounded-xl border border-forest/20 bg-white text-sm font-mono" />
+              </div>
+              <div>
+                <label for="pay-exp" class="block text-xs font-semibold uppercase tracking-wider text-charcoal/70 mb-1">Expiry (MM/YY)</label>
+                <input id="pay-exp" type="text" value="12/29" class="w-full px-3.5 py-2.5 rounded-xl border border-forest/20 bg-white text-sm font-mono" />
+              </div>
+              <div>
+                <label for="pay-cvc" class="block text-xs font-semibold uppercase tracking-wider text-charcoal/70 mb-1">CVC (Demo)</label>
+                <input id="pay-cvc" type="text" value="000" class="w-full px-3.5 py-2.5 rounded-xl border border-forest/20 bg-white text-sm font-mono" />
+              </div>
+            </div>
+          </div>
+
+          <div id="pay-alt-info" class="hidden p-5 rounded-2xl bg-cream border border-forest/10 text-sm text-charcoal/80"></div>
+
+          <div id="co-pay-error" class="hidden p-3 rounded-xl bg-burgundy/10 text-burgundy text-sm"></div>
+
+          <div class="flex items-center justify-between gap-3 pt-2">
+            <button id="co-back-details-btn" type="button" class="px-5 py-2.5 rounded-full border border-forest/25 text-forest text-sm font-medium hover:bg-cream">
+              ← Back to Details
+            </button>
+            <button type="submit" class="px-7 py-3.5 rounded-full bg-amberwarm hover:bg-amberwarm/90 text-white text-sm font-medium shadow-sm">
+              Place Demo Order
+            </button>
+          </div>
+        </form>
+
+        <!-- STEP 4: ORDER CONFIRMATION -->
+        <div id="checkout-confirmation" class="hidden fade-in text-center space-y-5 py-4">
+          <div class="w-16 h-16 rounded-full bg-forest/10 text-forest flex items-center justify-center mx-auto">
+            <i data-lucide="check-circle-2" class="w-9 h-9"></i>
+          </div>
+          <div>
+            <span id="confirm-ref" class="text-xs font-mono uppercase tracking-widest text-amberwarm font-semibold"></span>
+            <h3 class="font-serif text-3xl font-semibold text-forest mt-1">Demo Order Simulated</h3>
+          </div>
+          <div class="p-4 rounded-xl bg-amberwarm/15 border border-amberwarm/35 text-sm font-semibold text-charcoal max-w-lg mx-auto">
+            Demo only — no payment was taken and no order was sent to the restaurant.
+          </div>
+          <p class="text-xs text-charcoal/70 max-w-md mx-auto">
+            No kitchen or restaurant staff received this order. This screen demonstrates the post-checkout confirmation experience.
+          </p>
+          <div id="confirm-summary" class="text-left max-w-lg mx-auto bg-cream p-5 rounded-2xl border border-forest/10 text-sm space-y-2"></div>
+          <div class="flex flex-wrap justify-center gap-3 pt-2">
+            <button id="confirm-back-menu-btn" type="button" class="px-6 py-2.5 rounded-full border border-forest text-forest hover:bg-forest hover:text-cream text-sm font-medium transition-colors">
+              Back to Menu
+            </button>
+            <button id="confirm-new-order-btn" type="button" class="px-6 py-2.5 rounded-full bg-forest hover:bg-forest-dark text-cream text-sm font-medium transition-colors">
+              Start New Demo Order
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- GALLERY LIGHTBOX MODAL -->
+  <div id="lightbox-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/85 backdrop-blur-sm" role="dialog" aria-modal="true">
+    <button id="lb-close" type="button" aria-label="Close lightbox" class="absolute top-4 right-4 w-10 h-10 rounded-full bg-white/15 text-white flex items-center justify-center hover:bg-white/25">
+      <i data-lucide="x" class="w-5 h-5"></i>
+    </button>
+    <button id="lb-prev" type="button" aria-label="Previous image" class="absolute left-4 w-10 h-10 rounded-full bg-white/15 text-white flex items-center justify-center hover:bg-white/25">
+      <i data-lucide="chevron-left" class="w-5 h-5"></i>
+    </button>
+    <div class="max-w-4xl w-full text-center">
+      <img id="lb-img" src="" alt="" class="max-h-[78vh] mx-auto rounded-2xl shadow-2xl object-contain" />
+      <p id="lb-caption" class="text-cream/90 text-sm mt-3 font-medium"></p>
+    </div>
+    <button id="lb-next" type="button" aria-label="Next image" class="absolute right-4 w-10 h-10 rounded-full bg-white/15 text-white flex items-center justify-center hover:bg-white/25">
+      <i data-lucide="chevron-right" class="w-5 h-5"></i>
+    </button>
+  </div>
+
+  <!-- TOAST NOTIFICATION -->
+  <div id="toast" class="hidden fixed bottom-5 right-5 z-50 bg-forest-dark text-cream px-4 py-3 rounded-2xl shadow-xl border border-white/15 text-sm flex items-center gap-2.5 fade-in">
+    <i data-lucide="check" class="w-4 h-4 text-amberwarm"></i>
+    <span id="toast-msg">Added to basket</span>
+  </div>
+
+  <script>
+    const IMAGES = {
+      hero: "images/hero.jpg",
+      cafe: "images/cafe.jpg",
+      dimsum: "images/dimsum.jpg",
+      seafood: "images/seafood.jpg",
+      sushi: "images/sushi.jpg",
+      brunch: "images/brunch.jpg",
+      dessert: "images/dessert.jpg",
+      drinks: "images/drinks.jpg",
+      mocktailRuby: "images/mocktail_ruby.jpg",
+      mocktailGreen: "images/mocktail_green.jpg",
+      detoxGolden: "images/detox_golden.jpg",
+      detoxPulse: "images/detox_pulse.jpg",
+      juiceOrange: "images/juice_orange.jpg",
+      sparklingWater: "images/sparkling_water.jpg",
+      coffeeBar: "images/coffee_bar.jpg",
+      icedTea: "images/iced_tea.jpg",
+      beefCurry: "images/beef_curry.jpg",
+      burgerBao: "images/burger_bao.jpg"
+    };
+
+    // Complete grounded menu from tu_do_restaurant_business_information.md
+    const MENU_ITEMS = [
+      // RESTAURANT: Soup
+      { id: "r-soup-1", menu: "restaurant", cat: "Soup", name: "Laksa Bisque", desc: "Creamy laksa bisque with shrimp, tofu, coconut milk, and fragrant laksa curry paste", price: 600, spicy: false, veg: false, img: IMAGES.dimsum },
+      { id: "r-soup-2", menu: "restaurant", cat: "Soup", name: "Seafood Tom Kha", desc: "Rich flavour of coconut milk, squid, and prawn, seasoned with fresh Asian herbs and spices. Tangy and smooth", price: 650, spicy: true, veg: false, img: IMAGES.dimsum },
+      { id: "r-soup-3", menu: "restaurant", cat: "Soup", name: "Tom Yum Goong", desc: "Spicy, tangy, and flavourful Thai soup with coconut milk, prawns, chicken, and mushrooms", price: 650, spicy: true, veg: false, img: IMAGES.dimsum },
+      { id: "r-soup-4", menu: "restaurant", cat: "Soup", name: "Pumpkin Coconut Soup", desc: "Silky smooth soup made with pumpkin, coconut milk, and lemon leaf", price: 500, spicy: false, veg: true, img: IMAGES.dimsum },
+      { id: "r-soup-5", menu: "restaurant", cat: "Soup", name: "Chicken Corn Soup", desc: "Shredded chicken and sweet corn cooked in buttered garlic stock, finished with spring onion", price: 400, spicy: false, veg: false, img: IMAGES.dimsum },
+
+      // RESTAURANT: Appetizer
+      { id: "r-app-1", menu: "restaurant", cat: "Appetizer", name: "Mini Wonton (8 pcs)", desc: "Bite-size mini wontons, filled with chicken and served with savoury layers of sauce", price: 800, spicy: false, veg: false, img: IMAGES.dimsum },
+      { id: "r-app-2", menu: "restaurant", cat: "Appetizer", name: "Chicken Karaage (6 pcs)", desc: "Japanese fried chicken with a twist of wasabi mayo", price: 750, spicy: false, veg: false, img: IMAGES.seafood },
+      { id: "r-app-3", menu: "restaurant", cat: "Appetizer", name: "Golden Bags (4 pcs)", desc: "Savory chicken meat stuffed in phyllo pastry sheets and deep-fried", price: 650, spicy: false, veg: false, img: IMAGES.dimsum },
+      { id: "r-app-4", menu: "restaurant", cat: "Appetizer", name: "Ayam Goreng (6 pcs)", desc: "Marinated chicken fried crisp with lemongrass, galangal, and kaffir lime", price: 650, spicy: false, veg: false, img: IMAGES.seafood },
+      { id: "r-app-5", menu: "restaurant", cat: "Appetizer", name: "Crispy Duck on Fragrant Rice (5 pcs)", desc: "Japanese rice topped with crispy duck, glazed with teriyaki and sesame oil, finished with herbs and chilli", price: 600, spicy: false, veg: false, img: IMAGES.sushi },
+      { id: "r-app-6", menu: "restaurant", cat: "Appetizer", name: "Shrimp Fireball (4 pcs)", desc: "Crispy shrimp fireballs, served with spicy mayo", price: 800, spicy: true, veg: false, img: IMAGES.seafood },
+      { id: "r-app-7", menu: "restaurant", cat: "Appetizer", name: "Grilled Octopus", desc: "Smoky grilled octopus with classic Thai Nam Tok dressing", price: 650, spicy: false, veg: false, img: IMAGES.seafood },
+      { id: "r-app-8", menu: "restaurant", cat: "Appetizer", name: "Prawn Tempura (5 pcs)", desc: "Freshwater prawns coated with Japanese tempura mix, deep-fried, and served with mango achari mayo", price: 1050, spicy: false, veg: false, img: IMAGES.seafood },
+      { id: "r-app-9", menu: "restaurant", cat: "Appetizer", name: "Bang Bang Prawn", desc: "Prawns flash-fried and glazed in chilli mayo, served over lettuce", price: 1050, spicy: true, veg: false, img: IMAGES.seafood },
+      { id: "r-app-10", menu: "restaurant", cat: "Appetizer", name: "Vietnamese Spring Rolls (6 pcs)", desc: "Fresh rice paper wraps filled with prawns, mango, avocado, and a peanut-hoisin dip", price: 700, spicy: false, veg: false, img: IMAGES.sushi },
+      { id: "r-app-11", menu: "restaurant", cat: "Appetizer", name: "Salt & Pepper Calamari", desc: "Coated squid deep-fried and tossed with Sichuan peppercorns, salt, and black pepper", price: 750, spicy: false, veg: false, img: IMAGES.seafood },
+      { id: "r-app-12", menu: "restaurant", cat: "Appetizer", name: "Crab Rangoon (4 pcs)", desc: "Popular appetizer with cream cheese and crab meat in a wonton shell", price: 700, spicy: false, veg: false, img: IMAGES.dimsum },
+
+      // RESTAURANT: Salad
+      { id: "r-sal-1", menu: "restaurant", cat: "Salad", name: "Nam Tok Salad", desc: "Classic Thai beef salad with tender beef and spicy Nam Tok dressing", price: 990, spicy: true, veg: false, img: IMAGES.sushi },
+      { id: "r-sal-2", menu: "restaurant", cat: "Salad", name: "Roasted Duck Salad", desc: "Roasted duck breast sliced and mixed with onion, mint, coriander, cherry tomatoes and a spicy flavourful dressing", price: 1200, spicy: true, veg: false, img: IMAGES.sushi },
+      { id: "r-sal-3", menu: "restaurant", cat: "Salad", name: "Cucumber & Black Mushroom Salad", desc: "Diced cucumber and black mushrooms mixed with black vinegar and soy sauce", price: 700, spicy: false, veg: true, img: IMAGES.sushi },
+
+      // RESTAURANT: Dim Sum
+      { id: "r-dim-1", menu: "restaurant", cat: "Dim Sum", name: "Crab Cheese Dim Sum with Yellow Curry Sauce (4 pcs)", desc: "Delicate handmade dim sum filled with creamy crab and cheese, served in a rich yellow curry sauce with fragrant herbs", price: 750, spicy: false, veg: false, img: IMAGES.dimsum },
+      { id: "r-dim-2", menu: "restaurant", cat: "Dim Sum", name: "Prawn Cheese Dim Sum with Red Curry Sauce (4 pcs)", desc: "Creamy prawn and cheese dim sum served with traditional Thai red curry sauce, finished with a modern twist", price: 800, spicy: false, veg: false, img: IMAGES.dimsum },
+      { id: "r-dim-3", menu: "restaurant", cat: "Dim Sum", name: "Spicy Chicken Dim Sum with Laksa Sauce (4 pcs)", desc: "Spicy chicken dim sum atop a rich, aromatic laksa sauce, blending bold flavours and textures", price: 700, spicy: true, veg: false, img: IMAGES.dimsum },
+      { id: "r-dim-4", menu: "restaurant", cat: "Dim Sum", name: "Steamed Wonton in Chili Oil (4 pcs)", desc: "Soft steamed chicken wontons finished with aromatic chili oil and soy", price: 750, spicy: false, veg: false, img: IMAGES.dimsum },
+      { id: "r-dim-5", menu: "restaurant", cat: "Dim Sum", name: "Spinach & Cream Cheese Dim Sum (4 pcs)", desc: "Velvety cream cheese and tender spinach encased in a delicate crust", price: 700, spicy: false, veg: true, img: IMAGES.dimsum },
+      { id: "r-dim-6", menu: "restaurant", cat: "Dim Sum", name: "Prawn Har Gow (4 pcs)", desc: "Translucent steamed dumpling filled with minced prawns, served with dipping sauce", price: 750, spicy: false, veg: false, img: IMAGES.dimsum },
+
+      // RESTAURANT: Main — Poultry
+      { id: "r-pou-1", menu: "restaurant", cat: "Main — Poultry", name: "Grilled Chicken Teriyaki", desc: "Chicken thigh meat grilled and served with dark sweet teriyaki sauce topped with sesame seeds and spring onions", price: 900, spicy: false, veg: false, img: IMAGES.seafood },
+      { id: "r-pou-2", menu: "restaurant", cat: "Main — Poultry", name: "Garlic Chicken", desc: "Juicy chicken breast tossed with garlic, capsicum, and buttery soy sauce", price: 800, spicy: false, veg: false, img: IMAGES.seafood },
+      { id: "r-pou-3", menu: "restaurant", cat: "Main — Poultry", name: "Penang Chicken", desc: "Tender chicken thighs marinated and cooked with authentic Penang curry sauce, with a creamy twist", price: 850, spicy: true, veg: false, img: IMAGES.beefCurry },
+      { id: "r-pou-4", menu: "restaurant", cat: "Main — Poultry", name: "Buttermilk Chicken (Malaysian)", desc: "Crisp chicken folded into butter, milk, garlic, curry leaf, and chili", price: 900, spicy: false, veg: false, img: IMAGES.seafood },
+      { id: "r-pou-5", menu: "restaurant", cat: "Main — Poultry", name: "Kung Pao Chicken", desc: "Flavourful Chinese dish featuring tender chicken, peanuts, vegetables, tossed in a savory, slightly sweet and spicy sauce", price: 850, spicy: false, veg: false, img: IMAGES.beefCurry },
+      { id: "r-pou-6", menu: "restaurant", cat: "Main — Poultry", name: "Aromatic Duck", desc: "Slow-cooked duck leg with lemongrass, galangal, kaffir lime, jaggery, and warm spices", price: 1600, spicy: true, veg: false, img: IMAGES.beefCurry },
+
+      // RESTAURANT: Main — Beef
+      { id: "r-bef-1", menu: "restaurant", cat: "Main — Beef", name: "Mongolian Beef", desc: "Succulent slices of beef stir-fried in a glossy soy-ginger glaze with scallions and chili", price: 1200, spicy: true, veg: false, img: IMAGES.beefCurry },
+      { id: "r-bef-2", menu: "restaurant", cat: "Main — Beef", name: "Sri Lankan Beef Curry", desc: "Beef slow-braised in coconut and roasted spice with tomato, onion, and curry leaf", price: 1300, spicy: true, veg: false, img: IMAGES.beefCurry },
+      { id: "r-bef-3", menu: "restaurant", cat: "Main — Beef", name: "Crispy Beef", desc: "Crispy fried beef tossed in a sticky sweet savoury sauce with soy, oyster, and sesame", price: 1200, spicy: false, veg: false, img: IMAGES.beefCurry },
+      { id: "r-bef-4", menu: "restaurant", cat: "Main — Beef", name: "Wok-Seared Beef with Black Pepper", desc: "Wok-seared beef tenderloin, infused with butter and black pepper, tossed with bell peppers and spring onions", price: 1300, spicy: false, veg: false, img: IMAGES.beefCurry },
+      { id: "r-bef-5", menu: "restaurant", cat: "Main — Beef", name: "Sichuan Beef", desc: "Sichuan-style beef sautéed with garlic, mushrooms, and bold Sichuan sauce for a fiery kick", price: 1200, spicy: false, veg: false, img: IMAGES.beefCurry },
+
+      // RESTAURANT: Main — Fish & Seafood
+      { id: "r-sea-1", menu: "restaurant", cat: "Main — Seafood", name: "Basil Whole Stir-Fried Seabass", desc: "Golden fried Seabass fish tossed with garlic, red chili, hot basil, and savory sauce", price: 2400, spicy: true, veg: false, img: IMAGES.seafood },
+      { id: "r-sea-2", menu: "restaurant", cat: "Main — Seafood", name: "King Prawn in Chili Garlic Sauce", desc: "Succulent king prawns cooked with garlic, chili, lemon juice, and fish sauce", price: 2500, spicy: true, veg: false, img: IMAGES.seafood },
+      { id: "r-sea-3", menu: "restaurant", cat: "Main — Seafood", name: "Sliced Seabass with Chilli Garlic Sauce", desc: "Sliced seabass tossed in a chili garlic sauce with spring onion and red chilli", price: 1300, spicy: true, veg: false, img: IMAGES.seafood },
+      { id: "r-sea-4", menu: "restaurant", cat: "Main — Seafood", name: "Steamed Prawn with Chili & Lime Sauce", desc: "Fresh tiger prawn steamed with Asian herbs, served with classic chili lime sauce", price: 1400, spicy: true, veg: false, img: IMAGES.seafood },
+      { id: "r-sea-5", menu: "restaurant", cat: "Main — Seafood", name: "Smoked Fish with Green Herb Sauce", desc: "Smoked fish fillet filled with creamy and spicy green herb sauce", price: 1350, spicy: true, veg: false, img: IMAGES.seafood },
+      { id: "r-sea-6", menu: "restaurant", cat: "Main — Seafood", name: "Whole Steamed Koral with Chili Lime Sauce", desc: "Whole Koral fish steamed and served with a spicy, sweet, and tangy chili lime dressing", price: 2200, spicy: true, veg: false, img: IMAGES.seafood },
+      { id: "r-sea-7", menu: "restaurant", cat: "Main — Seafood", name: "Singaporean Chili Crab with Mantou Buns", desc: "Bluefin crab cooked in spicy, coconut-based gravy served with mantou buns", price: 1800, spicy: true, veg: false, img: IMAGES.seafood },
+
+      // RESTAURANT: Main — Vegetarian
+      { id: "r-veg-1", menu: "restaurant", cat: "Main — Vegetarian", name: "Mushroom Broccoli", desc: "Wok-tossed mushrooms and broccoli in a light garlic soy sauce with chili paste", price: 700, spicy: true, veg: true, img: IMAGES.dimsum },
+      { id: "r-veg-2", menu: "restaurant", cat: "Main — Vegetarian", name: "Thai Mixed Vegetables", desc: "Mixed vegetables stir fried with oyster garlic sauce", price: 700, spicy: false, veg: true, img: IMAGES.dimsum },
+      { id: "r-veg-3", menu: "restaurant", cat: "Main — Vegetarian", name: "Stir-Fry Morning Glory", desc: "Water spinach stir-fried with chili and garlic", price: 600, spicy: true, veg: true, img: IMAGES.dimsum },
+      { id: "r-veg-4", menu: "restaurant", cat: "Main — Vegetarian", name: "Bok Choy with Oyster & Garlic", desc: "Tender bok choy glazed with savory oyster sauce, garlic, and a hint of sesame", price: 700, spicy: false, veg: true, img: IMAGES.dimsum },
+
+      // RESTAURANT: Noodle & Rice
+      { id: "r-nr-1", menu: "restaurant", cat: "Noodle & Rice", name: "Mee Goreng Noodles", desc: "Flour noodles tossed with shrimp, sweet soy, egg, and seasoning", price: 1050, spicy: false, veg: false, img: IMAGES.sushi },
+      { id: "r-nr-2", menu: "restaurant", cat: "Noodle & Rice", name: "Curry Laksa", desc: "Curry-flavoured coconut broth with yellow egg noodles, shrimp, half egg, and bok choy", price: 950, spicy: false, veg: false, img: IMAGES.dimsum },
+      { id: "r-nr-3", menu: "restaurant", cat: "Noodle & Rice", name: "Udon with Minced Beef", desc: "Stir-fried udon noodles with savory minced beef, crisp vegetables, and a rich soy glaze", price: 1200, spicy: false, veg: false, img: IMAGES.sushi },
+      { id: "r-nr-4", menu: "restaurant", cat: "Noodle & Rice", name: "Vietnamese Pho", desc: "Classic Vietnamese dish with a flavourful beef broth, beef brisket, rice noodles, bean sprouts, and basil leaves", price: 950, spicy: false, veg: false, img: IMAGES.sushi },
+      { id: "r-nr-5", menu: "restaurant", cat: "Noodle & Rice", name: "Basil Chicken Rice", desc: "Fragrant rice stir-fried with chicken and fresh basil", price: 700, spicy: true, veg: false, img: IMAGES.sushi },
+      { id: "r-nr-6", menu: "restaurant", cat: "Noodle & Rice", name: "Seafood Fried Rice", desc: "Cooked rice tossed with shrimp, squid, crab, egg, and spring onions", price: 800, spicy: true, veg: false, img: IMAGES.sushi },
+      { id: "r-nr-7", menu: "restaurant", cat: "Noodle & Rice", name: "Egg and Garlic Fried Rice", desc: "Cooked rice tossed with egg, garlic, spring onions, and seasoning", price: 600, spicy: false, veg: false, img: IMAGES.sushi },
+      { id: "r-nr-8", menu: "restaurant", cat: "Noodle & Rice", name: "Kaffir Lime Rice", desc: "Rice cooked and tossed with fresh kaffir lime and garlic", price: 600, spicy: false, veg: true, img: IMAGES.sushi },
+      { id: "r-nr-9", menu: "restaurant", cat: "Noodle & Rice", name: "Coconut Steamed Rice", desc: "Steamed rice with coconut milk and lemongrass", price: 650, spicy: false, veg: true, img: IMAGES.sushi },
+
+      // RESTAURANT: Sushi
+      { id: "r-sus-1", menu: "restaurant", cat: "Sushi", name: "Fried Tempura Roll (8 pcs)", desc: "Golden rolls filled with tender tempura prawns, wrapped in nori and rice", price: 900, spicy: true, veg: false, img: IMAGES.sushi },
+      { id: "r-sus-2", menu: "restaurant", cat: "Sushi", name: "Ebi California Roll (8 pcs)", desc: "A creamy roll of crab stick, avocado, and cheese. Wrapped in sesame rice and finished with ebiko", price: 950, spicy: false, veg: false, img: IMAGES.sushi },
+      { id: "r-sus-3", menu: "restaurant", cat: "Sushi", name: "Crab Avocado Roll (8 pcs)", desc: "Sushi roll made with crab stick, cream cheese, and Japanese mayo, wrapped in nori and sticky rice", price: 850, spicy: false, veg: false, img: IMAGES.sushi },
+      { id: "r-sus-4", menu: "restaurant", cat: "Sushi", name: "Fried Octopus Sushi Roll (8 pcs)", desc: "A savory fried octopus sushi roll featuring crispy battered octopus, fresh vegetables, and a sweet-savory sauce", price: 1050, spicy: false, veg: false, img: IMAGES.sushi },
+
+      // RESTAURANT: Dessert
+      { id: "r-des-1", menu: "restaurant", cat: "Dessert", name: "Pulloff Tiramisu", desc: "Coffee sponge layered with mascarpone cream, espresso, and cocoa", price: 650, spicy: false, veg: true, img: IMAGES.dessert },
+      { id: "r-des-2", menu: "restaurant", cat: "Dessert", name: "Chocolate & Orange Marmalade Cake", desc: "Moist chocolate cake with orange marmalade, chocolate cream, and chocolate glaze", price: 600, spicy: false, veg: true, img: IMAGES.dessert },
+      { id: "r-des-3", menu: "restaurant", cat: "Dessert", name: "Mango Tres Leches", desc: "Milk soaked sponge with mango compote and whipped cream", price: 550, spicy: false, veg: true, img: IMAGES.dessert },
+      { id: "r-des-4", menu: "restaurant", cat: "Dessert", name: "Baklava Ice Cream Sandwich", desc: "Crisp, buttery baklava layered with pistachios, filled with creamy pistachio ice cream", price: 650, spicy: false, veg: true, img: IMAGES.dessert },
+      { id: "r-des-5", menu: "restaurant", cat: "Dessert", name: "Coconut Pudding", desc: "Smooth coconut milk pudding with fresh and dry coconut, lightly sweetened with molasses", price: 350, spicy: false, veg: true, img: IMAGES.dessert },
+      { id: "r-des-6", menu: "restaurant", cat: "Dessert", name: "Mango Sticky Rice", desc: "Thai sticky rice mixed with coconut milk and sugar, served with fresh mango and coconut cream", price: 580, spicy: false, veg: true, img: IMAGES.dessert },
+      { id: "r-des-7", menu: "restaurant", cat: "Dessert", name: "Crème Brûlée", desc: "Classic custard made with coconut milk and cream, topped with a crisp caramelised sugar layer", price: 450, spicy: false, veg: true, img: IMAGES.dessert },
+      { id: "r-des-8", menu: "restaurant", cat: "Dessert", name: "Lava Cream", desc: "Salted egg yolk cream stuffed in bao buns, served with ice cream and peanuts", price: 400, spicy: false, veg: true, img: IMAGES.dessert },
+      { id: "r-des-9", menu: "restaurant", cat: "Dessert", name: "Basque Burnt Cheesecake", desc: "Rich and creamy cheesecake sweetened with honey and vanilla, finished with a caramelised top", price: 650, spicy: false, veg: true, img: IMAGES.dessert },
+
+      // CAFÉ MENU (V3.6)
+      { id: "c-bru-1", menu: "cafe", cat: "All Day Brunch", name: "Turkish Egg", desc: "Poached egg over garlic yogurt with chili butter, parsley and vinegar (10 AM – 6 PM)", price: 750, spicy: false, veg: true, img: IMAGES.brunch },
+      { id: "c-bru-2", menu: "cafe", cat: "All Day Brunch", name: "Smoked Chicken Eggs Benedict", desc: "English muffin with smoked chicken, poached egg, rich hollandaise and sautéed greens", price: 750, spicy: false, veg: false, img: IMAGES.brunch },
+      { id: "c-bru-3", menu: "cafe", cat: "All Day Brunch", name: "Salmon Eggs Benedict", desc: "English muffin with smoked salmon, poached egg, rich hollandaise and sautéed greens", price: 1050, spicy: false, veg: false, img: IMAGES.brunch },
+      { id: "c-bru-4", menu: "cafe", cat: "All Day Brunch", name: "Scrambled Egg on Toast", desc: "Soft scrambled eggs served on toasted brioche bread with spring onion", price: 600, spicy: false, veg: true, img: IMAGES.brunch },
+      { id: "c-bru-5", menu: "cafe", cat: "All Day Brunch", name: "Omelette Breakfast Plate", desc: "Fluffy omelette with bacon, sausage, mushroom, tomato beans and toast", price: 950, spicy: false, veg: false, img: IMAGES.brunch },
+      { id: "c-bru-6", menu: "cafe", cat: "All Day Brunch", name: "Egg Shakshuka", desc: "Eggs cooked in a spiced tomato and spinach sauce, finished with herbs", price: 750, spicy: false, veg: true, img: IMAGES.brunch },
+      { id: "c-bru-7", menu: "cafe", cat: "All Day Brunch", name: "Pancakes", desc: "Fluffy pancakes with banana, maple syrup, peanut butter and toasted almonds", price: 550, spicy: false, veg: true, img: IMAGES.brunch },
+      { id: "c-bru-8", menu: "cafe", cat: "All Day Brunch", name: "French Toast", desc: "Cinnamon French toast with milk, honey, butter, fresh fruit and vanilla soaked brioche bread", price: 600, spicy: false, veg: true, img: IMAGES.brunch },
+      { id: "c-bru-9", menu: "cafe", cat: "All Day Brunch", name: "Granola Bowl", desc: "Yogurt with granola, chia seeds, mixed berries and blueberry compote", price: 650, spicy: false, veg: true, img: IMAGES.brunch },
+
+      { id: "c-sou-1", menu: "cafe", cat: "Café Plates", name: "Mushroom Soup", desc: "Creamy sautéed and button mushroom soup with herbs and butter", price: 700, spicy: false, veg: true, img: IMAGES.dimsum },
+      { id: "c-sou-2", menu: "cafe", cat: "Café Plates", name: "Seafood Chowder", desc: "Creamy chowder with mixed seafood, garlic, parmesan and fresh parsley, served with crisp breadsticks", price: 650, spicy: false, veg: false, img: IMAGES.dimsum },
+      { id: "c-app-1", menu: "cafe", cat: "Café Plates", name: "Thai Fuchka with Chicken", desc: "Crispy fuchka filled with chicken, fresh herbs, tamarind lemon and chili sauce", price: 450, spicy: true, veg: false, img: IMAGES.seafood },
+      { id: "c-app-2", menu: "cafe", cat: "Café Plates", name: "Wonton Nachos", desc: "Crispy wonton shells topped with spicy minced meat, fresh herbs, cheese and tomato salsa", price: 800, spicy: true, veg: false, img: IMAGES.dimsum },
+      { id: "c-app-3", menu: "cafe", cat: "Café Plates", name: "Grilled Beef Chimichurri", desc: "Grilled beef tenderloin served with herb chimichurri sauce", price: 975, spicy: false, veg: false, img: IMAGES.seafood },
+      { id: "c-bur-1", menu: "cafe", cat: "Burgers, Bao & Sandwiches", name: "Beef Burger", desc: "Juicy beef patty, soft bun, crisp lettuce, spicy mayo and cheese, served with fries", price: 800, spicy: false, veg: false, img: IMAGES.burgerBao },
+      { id: "c-bur-2", menu: "cafe", cat: "Burgers, Bao & Sandwiches", name: "Korean Chicken Burger", desc: "Korean-style chicken in sweet & spicy gochujang glaze with spicy mayo, gherkins and fries", price: 700, spicy: true, veg: false, img: IMAGES.burgerBao },
+      { id: "c-bao-1", menu: "cafe", cat: "Burgers, Bao & Sandwiches", name: "Spicy Prawn Bao", desc: "Fluffy bao stuffed with crispy fried prawn in spicy sauce, pickled bok choy and cucumber", price: 750, spicy: true, veg: false, img: IMAGES.burgerBao },
+      { id: "c-bao-2", menu: "cafe", cat: "Burgers, Bao & Sandwiches", name: "Beef Bulgogi Bao", desc: "Soft flat bao stuffed with Korean bulgogi beef, pickled onion and cucumber", price: 750, spicy: false, veg: false, img: IMAGES.burgerBao },
+      { id: "c-snd-1", menu: "cafe", cat: "Burgers, Bao & Sandwiches", name: "Chicken Club Sandwich", desc: "Multigrain bread with smoked chicken, egg, cheese, lettuce, tomato, onion mustard and mayo", price: 850, spicy: false, veg: false, img: IMAGES.burgerBao },
+      { id: "c-snd-2", menu: "cafe", cat: "Burgers, Bao & Sandwiches", name: "Grilled Steak Sandwich", desc: "Chargrilled beef layered with shiitake mushrooms, cheddar, gherkins and lettuce on French bread", price: 950, spicy: false, veg: false, img: IMAGES.burgerBao },
+      { id: "c-pas-1", menu: "cafe", cat: "Pasta & Café Mains", name: "Kimchi Alfredo", desc: "Creamy Alfredo sauce, tangy kimchi, tender chicken, spaghetti, garlic and olive oil", price: 750, spicy: false, veg: false, img: IMAGES.sushi },
+      { id: "c-pas-2", menu: "cafe", cat: "Pasta & Café Mains", name: "Creamy Pesto Pasta with Prawn", desc: "Silky, rich creamy pesto with prawn, garlic and parmesan", price: 900, spicy: false, veg: false, img: IMAGES.seafood },
+      { id: "c-pas-3", menu: "cafe", cat: "Pasta & Café Mains", name: "Beef Bolognese", desc: "Slow-cooked minced beef in tomato concasse with garlic, rosemary, basil and parmesan", price: 850, spicy: false, veg: false, img: IMAGES.sushi },
+      { id: "c-main-1", menu: "cafe", cat: "Pasta & Café Mains", name: "Loco Moco", desc: "Slow-cooked beef keema with shiitake mushroom gravy, butter-fried rice with a fried egg", price: 980, spicy: false, veg: false, img: IMAGES.sushi },
+      { id: "c-main-2", menu: "cafe", cat: "Pasta & Café Mains", name: "Grilled Peri Peri Chicken with Herb Rice", desc: "Flame-grilled boneless chicken leg in peri peri rub, served with herb rice and fresh salad greens", price: 800, spicy: true, veg: false, img: IMAGES.seafood },
+      { id: "c-main-3", menu: "cafe", cat: "Pasta & Café Mains", name: "Fish & Chips with Tartar Sauce", desc: "Crispy tempura-battered dory fillet with golden fries, house-made tartar sauce and curry sauce", price: 800, spicy: false, veg: false, img: IMAGES.seafood },
+      { id: "c-des-1", menu: "cafe", cat: "Café Desserts", name: "Chia Pudding", desc: "Chia seeds soaked in coconut milk with honey and vanilla, topped with seasonal fruit compote", price: 500, spicy: false, veg: true, img: IMAGES.dessert },
+
+      // DRINKS MENU (V2.5)
+      { id: "d-mok-1", menu: "drinks", cat: "Mocktail", name: "Cinnamon Sour", desc: "Red grape juice, orange, house-crafted cinnamon syrup, lemon juice", price: 350, spicy: false, veg: true, img: IMAGES.drinks },
+      { id: "d-mok-2", menu: "drinks", cat: "Mocktail", name: "Sweet Chili Melon", desc: "Chili, triple sec, house-made secret syrup, watermelon, sparkling water", price: 350, spicy: true, veg: true, img: IMAGES.mocktailRuby },
+      { id: "d-mok-3", menu: "drinks", cat: "Mocktail", name: "Guava Sour Martini", desc: "Cardamom, guava, pomegranate, lime, egg white", price: 350, spicy: false, veg: false, img: IMAGES.mocktailRuby },
+      { id: "d-mok-4", menu: "drinks", cat: "Mocktail", name: "Garden of Zest", desc: "Cucumber, orange, mint, lime leaf, lemongrass", price: 350, spicy: false, veg: true, img: IMAGES.mocktailGreen },
+      { id: "d-mok-5", menu: "drinks", cat: "Mocktail", name: "Clove Ginger", desc: "Ginger, orange, clove, lemon juice", price: 350, spicy: false, veg: true, img: IMAGES.drinks },
+      { id: "d-mok-6", menu: "drinks", cat: "Mocktail", name: "Mai Tai (Non-Alcoholic)", desc: "Pineapple, orange, almond milk, lemon juice", price: 350, spicy: false, veg: true, img: IMAGES.juiceOrange },
+      { id: "d-mok-7", menu: "drinks", cat: "Mocktail", name: "Moscow Mule (Non-Alcoholic)", desc: "Ginger, lime juice, sparkling water", price: 350, spicy: false, veg: true, img: IMAGES.mocktailGreen },
+      { id: "d-mok-8", menu: "drinks", cat: "Mocktail", name: "The Olive Ember", desc: "Olive, cumin, orange, saffron, lemon juice", price: 350, spicy: false, veg: true, img: IMAGES.drinks },
+
+      { id: "d-det-1", menu: "drinks", cat: "Detox (No Added Sugar)", name: "Radiance", desc: "Turmeric, coriander leaf, carrot, lemon juice, celery leaf", price: 380, spicy: false, veg: true, img: IMAGES.detoxGolden },
+      { id: "d-det-2", menu: "drinks", cat: "Detox (No Added Sugar)", name: "Flow", desc: "Basil, celery leaf, orange, lemon juice, coriander leaf", price: 380, spicy: false, veg: true, img: IMAGES.mocktailGreen },
+      { id: "d-det-3", menu: "drinks", cat: "Detox (No Added Sugar)", name: "Renew", desc: "Pineapple, green chili, pistachio milk, lemon juice, lemon leaf, coriander leaf, ginger, cinnamon", price: 380, spicy: true, veg: true, img: IMAGES.detoxGolden },
+      { id: "d-det-4", menu: "drinks", cat: "Detox (No Added Sugar)", name: "Pulse", desc: "Watermelon, mint leaf, lemon juice, beetroot, cucumber, honey, roasted pistachio & pumpkin seed", price: 380, spicy: false, veg: true, img: IMAGES.detoxPulse },
+      { id: "d-det-5", menu: "drinks", cat: "Detox (No Added Sugar)", name: "Cleanse", desc: "Pineapple, lemongrass, mint leaf, ginger, lemon juice", price: 380, spicy: false, veg: true, img: IMAGES.mocktailGreen },
+
+      { id: "d-jui-1", menu: "drinks", cat: "Fresh Juice & Water", name: "Orange Juice", desc: "Freshly pressed orange juice, no added sugar", price: 420, spicy: false, veg: true, img: IMAGES.juiceOrange },
+      { id: "d-jui-2", menu: "drinks", cat: "Fresh Juice & Water", name: "Pineapple Juice", desc: "Freshly pressed pineapple juice, no added sugar", price: 250, spicy: false, veg: true, img: IMAGES.detoxGolden },
+      { id: "d-jui-3", menu: "drinks", cat: "Fresh Juice & Water", name: "Watermelon Juice", desc: "Freshly pressed watermelon juice, no added sugar", price: 250, spicy: false, veg: true, img: IMAGES.detoxPulse },
+      { id: "d-wat-1", menu: "drinks", cat: "Fresh Juice & Water", name: "Sparkling Water (Perrier)", desc: "Chilled sparkling mineral water", price: 235, spicy: false, veg: true, img: IMAGES.sparklingWater },
+
+      { id: "d-cof-1", menu: "drinks", cat: "Coffee & Tea", name: "Roasted Dates Coffee (Iced)", desc: "Signature iced coffee sweetened naturally with roasted dates", price: 380, spicy: false, veg: true, img: IMAGES.coffeeBar },
+      { id: "d-cof-2", menu: "drinks", cat: "Coffee & Tea", name: "Cappuccino (Hot / Iced)", desc: "Espresso with velvety steamed milk or served over ice (Hot ৳200 / Iced ৳210)", price: 200, spicy: false, veg: true, img: IMAGES.coffeeBar },
+      { id: "d-cof-3", menu: "drinks", cat: "Coffee & Tea", name: "Latte (Hot / Iced)", desc: "Smooth espresso and steamed milk (Hot ৳200 / Iced ৳210)", price: 200, spicy: false, veg: true, img: IMAGES.coffeeBar },
+      { id: "d-cof-4", menu: "drinks", cat: "Coffee & Tea", name: "Americano (Hot)", desc: "Classic double-shot espresso over hot water", price: 180, spicy: false, veg: true, img: IMAGES.coffeeBar },
+      { id: "d-tea-1", menu: "drinks", cat: "Coffee & Tea", name: "Orange Iced Tea", desc: "Chilled house-brewed tea infused with fresh orange", price: 280, spicy: false, veg: true, img: IMAGES.icedTea },
+      { id: "d-tea-2", menu: "drinks", cat: "Coffee & Tea", name: "Watermelon Iced Tea", desc: "Chilled house-brewed tea infused with fresh watermelon", price: 280, spicy: false, veg: true, img: IMAGES.icedTea }
+    ];
+
+    const GALLERY_ITEMS = [
+      { src: IMAGES.hero, cat: "space", caption: "Upstairs Restaurant Dining Room — Warm Timber & Greenery" },
+      { src: IMAGES.cafe, cat: "space", caption: "Downstairs Café & Espresso Bar" },
+      { src: IMAGES.dimsum, cat: "food", caption: "Handmade Dim Sum & Aromatic Laksa Bisque" },
+      { src: IMAGES.seafood, cat: "food", caption: "Basil Whole Seabass, King Prawns & Steamed Mantou" },
+      { src: IMAGES.sushi, cat: "food", caption: "Fried Tempura Sushi Rolls & Vietnamese Beef Pho" },
+      { src: IMAGES.brunch, cat: "food", caption: "All-Day Café Brunch Spread" },
+      { src: IMAGES.dessert, cat: "food", caption: "Basque Burnt Cheesecake & Mango Sticky Rice" },
+      { src: IMAGES.drinks, cat: "drinks", caption: "House-Crafted Botanical Mocktails" }
+    ];
+
+    const state = {
+      menuTab: "all",
+      category: "All",
+      search: "",
+      spicyOnly: false,
+      vegOnly: false,
+      cart: [],
+      selectedItem: null,
+      modalQty: 1,
+      fulfilment: "dine-in",
+      paymentMethod: "card",
+      galleryFilter: "all",
+      lightboxIdx: null
+    };
+
+    try {
+      const saved = localStorage.getItem("tudo_demo_cart");
+      if (saved) state.cart = JSON.parse(saved);
+    } catch (e) {}
+
+    function saveCart() {
+      try {
+        localStorage.setItem("tudo_demo_cart", JSON.stringify(state.cart));
+      } catch (e) {}
+    }
+
+    function fmt(n) {
+      return "৳" + Math.round(n).toLocaleString("en-US");
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      document.getElementById("toast-msg").textContent = msg;
+      el.classList.remove("hidden");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.add("hidden"), 2600);
+    }
+
+    // MENU RENDERING
+    function getFilteredItems() {
+      return MENU_ITEMS.filter((item) => {
+        if (state.menuTab !== "all" && item.menu !== state.menuTab) return false;
+        if (state.category !== "All" && item.cat !== state.category) return false;
+        if (state.spicyOnly && !item.spicy) return false;
+        if (state.vegOnly && !item.veg) return false;
+        if (state.search.trim()) {
+          const q = state.search.trim().toLowerCase();
+          if (!item.name.toLowerCase().includes(q) && !item.desc.toLowerCase().includes(q) && !item.cat.toLowerCase().includes(q)) return false;
+        }
+        return true;
+      });
+    }
+
+    function renderCategoryPills() {
+      const base = MENU_ITEMS.filter((i) => state.menuTab === "all" || i.menu === state.menuTab);
+      const cats = ["All", ...new Set(base.map((i) => i.cat))];
+      if (!cats.includes(state.category)) state.category = "All";
+
+      const container = document.getElementById("category-pills");
+      container.innerHTML = cats.map((cat) => {
+        const active = cat === state.category;
+        return `<button type="button" data-cat="${cat}" class="cat-pill-btn shrink-0 px-3.5 py-1.5 rounded-full text-xs font-medium transition-colors ${active ? "bg-amberwarm text-white" : "bg-white text-charcoal/80 hover:bg-forest/10 border border-forest/10"}">${cat}</button>`;
+      }).join("");
+    }
+
+    function renderMenuGrid() {
+      const items = getFilteredItems();
+      const grid = document.getElementById("menu-grid");
+      const empty = document.getElementById("menu-empty");
+      const countLabel = document.getElementById("menu-count-label");
+      const resetBtn = document.getElementById("reset-filters-btn");
+
+      const hasFilters = state.menuTab !== "all" || state.category !== "All" || state.spicyOnly || state.vegOnly || state.search.trim() !== "";
+      resetBtn.classList.toggle("hidden", !hasFilters);
+      countLabel.textContent = `Showing ${items.length} ${items.length === 1 ? "item" : "items"}`;
+
+      if (items.length === 0) {
+        grid.innerHTML = "";
+        empty.classList.remove("hidden");
+        return;
+      }
+      empty.classList.add("hidden");
+
+      grid.innerHTML = items.map((item) => {
+        const menuBadge = item.menu === "restaurant" ? "Restaurant" : item.menu === "cafe" ? "Café" : "Drinks";
+        return `
+          <article class="bg-white rounded-2xl border border-forest/10 overflow-hidden shadow-sm hover:shadow-md transition-shadow flex flex-col">
+            <div class="relative h-48 overflow-hidden cursor-pointer item-detail-trigger" data-id="${item.id}">
+              <img src="${item.img}" alt="${item.name}" class="w-full h-full object-cover hover:scale-105 transition-transform duration-300" loading="lazy" />
+              <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-forest-dark/80 backdrop-blur-sm text-cream text-[11px] font-medium">${menuBadge} · ${item.cat}</span>
+              <div class="absolute top-3 right-3 flex gap-1">
+                ${item.spicy ? `<span class="px-2 py-0.5 rounded-full bg-burgundy/90 text-white text-[11px]" title="Spicy">🌶️</span>` : ""}
+                ${item.veg ? `<span class="px-2 py-0.5 rounded-full bg-forest/90 text-white text-[11px]" title="Vegetarian">🌿</span>` : ""}
+              </div>
+            </div>
+            <div class="p-5 flex-1 flex flex-col justify-between">
+              <div>
+                <div class="flex items-start justify-between gap-3">
+                  <h3 class="font-serif text-lg font-semibold text-forest leading-snug cursor-pointer hover:text-amberwarm item-detail-trigger" data-id="${item.id}">${item.name}</h3>
+                  <span class="font-semibold text-forest shrink-0">${fmt(item.price)}</span>
+                </div>
+                <p class="mt-2 text-xs sm:text-sm text-charcoal/75 line-clamp-2 leading-relaxed">${item.desc}</p>
+              </div>
+              <div class="mt-4 pt-3 border-t border-forest/10 flex items-center justify-between gap-2">
+                <button type="button" data-id="${item.id}" class="item-detail-trigger text-xs font-medium text-charcoal/70 hover:text-forest underline">View Details</button>
+                <button type="button" data-id="${item.id}" class="quick-add-btn inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-forest hover:bg-forest-dark text-cream text-xs font-medium transition-colors">
+                  <i data-lucide="plus" class="w-3.5 h-3.5"></i> Add to Order
+                </button>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join("");
+      lucide.createIcons();
+    }
+
+    // CART LOGIC
+    function addToCart(itemId, qty = 1, note = "") {
+      const item = MENU_ITEMS.find((i) => i.id === itemId);
+      if (!item) return;
+      const cleanNote = note.trim();
+      const existing = state.cart.find((c) => c.id === itemId && c.note === cleanNote);
+      if (existing) {
+        existing.qty += qty;
+      } else {
+        state.cart.push({ id: item.id, name: item.name, price: item.price, img: item.img, qty, note: cleanNote });
+      }
+      saveCart();
+      renderCart();
+      showToast(`Added ${qty} × ${item.name}`);
+    }
+
+    function updateCartQty(idx, delta) {
+      if (!state.cart[idx]) return;
+      state.cart[idx].qty += delta;
+      if (state.cart[idx].qty <= 0) state.cart.splice(idx, 1);
+      saveCart();
+      renderCart();
+    }
+
+    function getCartTotals() {
+      const subtotal = state.cart.reduce((sum, c) => sum + c.price * c.qty, 0);
+      const service = subtotal * 0.10;
+      const vat = subtotal * 0.05;
+      return { subtotal, service, vat, total: subtotal + service + vat };
+    }
+
+    function renderCart() {
+      const count = state.cart.reduce((s, c) => s + c.qty, 0);
+      document.getElementById("header-cart-badge").textContent = count;
+
+      const container = document.getElementById("cart-items-container");
+      const footer = document.getElementById("cart-footer");
+
+      if (state.cart.length === 0) {
+        container.innerHTML = `
+          <div class="text-center py-14 space-y-3">
+            <div class="w-14 h-14 rounded-full bg-cream text-forest/60 flex items-center justify-center mx-auto">
+              <i data-lucide="shopping-bag" class="w-7 h-7"></i>
+            </div>
+            <p class="font-serif text-xl text-forest">Your basket is empty</p>
+            <p class="text-xs text-charcoal/70 max-w-xs mx-auto">Explore our Restaurant, Café, and Drinks menus to add dishes to your demo order.</p>
+            <button type="button" id="empty-cart-browse" class="mt-2 px-5 py-2 rounded-full bg-forest text-cream text-xs font-medium">Browse Menu</button>
+          </div>
+        `;
+        footer.classList.add("hidden");
+        lucide.createIcons();
+        return;
+      }
+
+      footer.classList.remove("hidden");
+      container.innerHTML = state.cart.map((c, idx) => `
+        <div class="flex gap-3 p-3 rounded-2xl bg-white border border-forest/10">
+          <img src="${c.img}" alt="${c.name}" class="w-16 h-16 rounded-xl object-cover shrink-0" />
+          <div class="flex-1 min-w-0">
+            <div class="flex justify-between gap-2">
+              <h4 class="font-medium text-sm text-forest truncate">${c.name}</h4>
+              <button type="button" data-idx="${idx}" class="cart-del-btn text-charcoal/40 hover:text-burgundy" aria-label="Remove item">
+                <i data-lucide="trash-2" class="w-4 h-4"></i>
+              </button>
+            </div>
+            ${c.note ? `<p class="text-[11px] text-amberwarm mt-0.5 truncate">Note: ${c.note}</p>` : ""}
+            <div class="mt-2 flex items-center justify-between">
+              <div class="inline-flex items-center border border-forest/15 rounded-full bg-cream/60">
+                <button type="button" data-idx="${idx}" data-delta="-1" class="cart-qty-btn w-7 h-7 text-xs font-semibold hover:bg-cream rounded-l-full">−</button>
+                <span class="px-2.5 text-xs font-semibold">${c.qty}</span>
+                <button type="button" data-idx="${idx}" data-delta="1" class="cart-qty-btn w-7 h-7 text-xs font-semibold hover:bg-cream rounded-r-full">+</button>
+              </div>
+              <span class="text-sm font-semibold text-forest">${fmt(c.price * c.qty)}</span>
+            </div>
+          </div>
+        </div>
+      `).join("");
+
+      const t = getCartTotals();
+      document.getElementById("cart-subtotal").textContent = fmt(t.subtotal);
+      document.getElementById("cart-service").textContent = fmt(t.service);
+      document.getElementById("cart-vat").textContent = fmt(t.vat);
+      document.getElementById("cart-total").textContent = fmt(t.total);
+      lucide.createIcons();
+    }
+
+    // ITEM MODAL
+    function openItemModal(itemId) {
+      const item = MENU_ITEMS.find((i) => i.id === itemId);
+      if (!item) return;
+      state.selectedItem = item;
+      state.modalQty = 1;
+      document.getElementById("modal-img").src = item.img;
+      document.getElementById("modal-img").alt = item.name;
+      document.getElementById("modal-category").textContent = `${item.menu.toUpperCase()} · ${item.cat}`;
+      document.getElementById("modal-title").textContent = item.name;
+      document.getElementById("modal-price").textContent = fmt(item.price);
+      document.getElementById("modal-desc").textContent = item.desc;
+      document.getElementById("modal-note").value = "";
+      document.getElementById("modal-qty").textContent = "1";
+      const badges = [];
+      if (item.spicy) badges.push(`<span class="px-2.5 py-0.5 rounded-full bg-burgundy/10 text-burgundy text-xs font-medium">🌶️ Spicy</span>`);
+      if (item.veg) badges.push(`<span class="px-2.5 py-0.5 rounded-full bg-forest/10 text-forest text-xs font-medium">🌿 Vegetarian</span>`);
+      document.getElementById("modal-badges").innerHTML = badges.join("");
+      document.getElementById("item-modal").classList.remove("hidden");
+    }
+
+    // GALLERY
+    function renderGallery() {
+      const filtered = state.galleryFilter === "all" ? GALLERY_ITEMS : GALLERY_ITEMS.filter((g) => g.cat === state.galleryFilter);
+      const grid = document.getElementById("gallery-grid");
+      grid.innerHTML = filtered.map((g, idx) => `
+        <button type="button" data-gidx="${idx}" class="gallery-card group relative rounded-2xl overflow-hidden aspect-[4/3] bg-cream border border-forest/10 text-left">
+          <img src="${g.src}" alt="${g.caption}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" loading="lazy" />
+          <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end p-3">
+            <span class="text-white text-xs font-medium">${g.caption}</span>
+          </div>
+        </button>
+      `).join("");
+    }
+
+    function openLightbox(idx) {
+      const filtered = state.galleryFilter === "all" ? GALLERY_ITEMS : GALLERY_ITEMS.filter((g) => g.cat === state.galleryFilter);
+      if (!filtered[idx]) return;
+      state.lightboxIdx = idx;
+      document.getElementById("lb-img").src = filtered[idx].src;
+      document.getElementById("lb-caption").textContent = filtered[idx].caption;
+      document.getElementById("lightbox-modal").classList.remove("hidden");
+    }
+
+    // CHECKOUT FLOW
+    function showCheckoutStep(step) {
+      document.getElementById("checkout-details-form").classList.toggle("hidden", step !== 2);
+      document.getElementById("checkout-payment-form").classList.toggle("hidden", step !== 3);
+      document.getElementById("checkout-confirmation").classList.toggle("hidden", step !== 4);
+
+      ["step-ind-2", "step-ind-3", "step-ind-4"].forEach((id, i) => {
+        const el = document.getElementById(id);
+        el.classList.toggle("font-semibold", step === i + 2);
+        el.classList.toggle("text-forest", step === i + 2);
+      });
+
+      if (step === 2) {
+        const t = getCartTotals();
+        document.getElementById("co-summary-panel").innerHTML = `
+          <div class="flex justify-between font-semibold text-forest border-b border-forest/10 pb-2">
+            <span>Order Summary (${state.cart.reduce((s, c) => s + c.qty, 0)} items)</span>
+            <span>${fmt(t.total)}</span>
+          </div>
+          <div class="max-h-28 overflow-y-auto space-y-1 text-xs text-charcoal/80">
+            ${state.cart.map((c) => `<div class="flex justify-between"><span>${c.qty} × ${c.name}</span><span>${fmt(c.price * c.qty)}</span></div>`).join("")}
+          </div>
+          <div class="text-xs text-charcoal/65 pt-1 border-t border-forest/10 flex justify-between">
+            <span>Includes 10% Service (${fmt(t.service)}) &amp; 5% VAT (${fmt(t.vat)})</span>
+          </div>
+        `;
+      }
+    }
+
+    // EVENT LISTENERS
+    document.addEventListener("DOMContentLoaded", () => {
+      lucide.createIcons();
+      renderCategoryPills();
+      renderMenuGrid();
+      renderCart();
+      renderGallery();
+
+      const resDate = document.getElementById("res-date");
+      if (resDate) resDate.value = new Date().toISOString().split("T")[0];
+
+      // Mobile menu
+      const mobileMenu = document.getElementById("mobile-menu");
+      document.getElementById("mobile-menu-btn").addEventListener("click", () => {
+        mobileMenu.classList.toggle("hidden");
+      });
+      document.querySelectorAll(".mobile-nav-link").forEach((a) => {
+        a.addEventListener("click", () => mobileMenu.classList.add("hidden"));
+      });
+
+      // Jump buttons from Space Cards / Brunch
+      document.querySelectorAll("[data-jump-menu]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const tab = btn.dataset.jumpMenu;
+          document.querySelector(`[data-menu-tab="${tab}"]`).click();
+          document.getElementById("menu").scrollIntoView({ behavior: "smooth" });
+        });
+      });
+
+      // Menu tabs
+      document.querySelectorAll(".menu-tab-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          state.menuTab = btn.dataset.menuTab;
+          state.category = "All";
+          document.querySelectorAll(".menu-tab-btn").forEach((b) => {
+            const active = b === btn;
+            b.classList.toggle("bg-forest", active);
+            b.classList.toggle("text-cream", active);
+            b.classList.toggle("bg-white", !active);
+            b.classList.toggle("text-charcoal", !active);
+          });
+          renderCategoryPills();
+          renderMenuGrid();
+        });
+      });
+
+      // Category pills delegation
+      document.getElementById("category-pills").addEventListener("click", (e) => {
+        const btn = e.target.closest(".cat-pill-btn");
+        if (!btn) return;
+        state.category = btn.dataset.cat;
+        renderCategoryPills();
+        renderMenuGrid();
+      });
+
+      // Search & dietary filters
+      document.getElementById("menu-search").addEventListener("input", (e) => {
+        state.search = e.target.value;
+        renderMenuGrid();
+      });
+      document.getElementById("filter-spicy-btn").addEventListener("click", (e) => {
+        state.spicyOnly = !state.spicyOnly;
+        e.currentTarget.classList.toggle("bg-burgundy", state.spicyOnly);
+        e.currentTarget.classList.toggle("text-white", state.spicyOnly);
+        renderMenuGrid();
+      });
+      document.getElementById("filter-veg-btn").addEventListener("click", (e) => {
+        state.vegOnly = !state.vegOnly;
+        e.currentTarget.classList.toggle("bg-forest", state.vegOnly);
+        e.currentTarget.classList.toggle("text-white", state.vegOnly);
+        renderMenuGrid();
+      });
+
+      function resetAllFilters() {
+        state.menuTab = "all";
+        state.category = "All";
+        state.search = "";
+        state.spicyOnly = false;
+        state.vegOnly = false;
+        document.getElementById("menu-search").value = "";
+        document.getElementById("filter-spicy-btn").classList.remove("bg-burgundy", "text-white");
+        document.getElementById("filter-veg-btn").classList.remove("bg-forest", "text-white");
+        document.querySelector('[data-menu-tab="all"]').click();
+      }
+      document.getElementById("reset-filters-btn").addEventListener("click", resetAllFilters);
+      document.getElementById("empty-reset-btn").addEventListener("click", resetAllFilters);
+
+      // Menu grid delegation
+      document.getElementById("menu-grid").addEventListener("click", (e) => {
+        const addBtn = e.target.closest(".quick-add-btn");
+        if (addBtn) {
+          addToCart(addBtn.dataset.id, 1);
+          return;
+        }
+        const detBtn = e.target.closest(".item-detail-trigger");
+        if (detBtn) openItemModal(detBtn.dataset.id);
+      });
+
+      // Item modal
+      document.getElementById("close-item-modal").addEventListener("click", () => {
+        document.getElementById("item-modal").classList.add("hidden");
+      });
+      document.getElementById("modal-qty-minus").addEventListener("click", () => {
+        if (state.modalQty > 1) {
+          state.modalQty--;
+          document.getElementById("modal-qty").textContent = state.modalQty;
+        }
+      });
+      document.getElementById("modal-qty-plus").addEventListener("click", () => {
+        state.modalQty++;
+        document.getElementById("modal-qty").textContent = state.modalQty;
+      });
+      document.getElementById("modal-add-btn").addEventListener("click", () => {
+        if (!state.selectedItem) return;
+        addToCart(state.selectedItem.id, state.modalQty, document.getElementById("modal-note").value);
+        document.getElementById("item-modal").classList.add("hidden");
+      });
+
+      // Cart drawer
+      const cartDrawer = document.getElementById("cart-drawer");
+      document.getElementById("open-cart-btn").addEventListener("click", () => cartDrawer.classList.remove("hidden"));
+      document.getElementById("close-cart-btn").addEventListener("click", () => cartDrawer.classList.add("hidden"));
+      cartDrawer.addEventListener("click", (e) => {
+        if (e.target === cartDrawer) cartDrawer.classList.add("hidden");
+      });
+
+      document.getElementById("cart-items-container").addEventListener("click", (e) => {
+        if (e.target.closest("#empty-cart-browse")) {
+          cartDrawer.classList.add("hidden");
+          document.getElementById("menu").scrollIntoView({ behavior: "smooth" });
+          return;
+        }
+        const qBtn = e.target.closest(".cart-qty-btn");
+        if (qBtn) updateCartQty(Number(qBtn.dataset.idx), Number(qBtn.dataset.delta));
+        const dBtn = e.target.closest(".cart-del-btn");
+        if (dBtn) {
+          state.cart.splice(Number(dBtn.dataset.idx), 1);
+          saveCart();
+          renderCart();
+        }
+      });
+
+      // Checkout
+      const checkoutModal = document.getElementById("checkout-modal");
+      document.getElementById("proceed-checkout-btn").addEventListener("click", () => {
+        cartDrawer.classList.add("hidden");
+        showCheckoutStep(2);
+        checkoutModal.classList.remove("hidden");
+      });
+      document.getElementById("close-checkout-btn").addEventListener("click", () => checkoutModal.classList.add("hidden"));
+      document.getElementById("co-edit-basket-btn").addEventListener("click", () => {
+        checkoutModal.classList.add("hidden");
+        cartDrawer.classList.remove("hidden");
+      });
+
+      // Fulfilment buttons
+      document.querySelectorAll(".fulfilment-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          state.fulfilment = btn.dataset.fulfilment;
+          document.querySelectorAll(".fulfilment-btn").forEach((b) => {
+            const active = b === btn;
+            b.classList.toggle("border-2", active);
+            b.classList.toggle("border-forest", active);
+            b.classList.toggle("bg-forest/5", active);
+            b.classList.toggle("text-forest", active);
+            b.classList.toggle("border", !active);
+            b.classList.toggle("border-forest/20", !active);
+            b.classList.toggle("bg-white", !active);
+          });
+          document.getElementById("co-delivery-fields").classList.toggle("hidden", state.fulfilment !== "delivery");
+        });
+      });
+
+      document.getElementById("co-timing").addEventListener("change", (e) => {
+        document.getElementById("co-scheduled-wrap").classList.toggle("hidden", e.target.value !== "scheduled");
+      });
+
+      // Checkout details validation
+      document.getElementById("checkout-details-form").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const name = document.getElementById("co-name").value.trim();
+        const email = document.getElementById("co-email").value.trim();
+        const phone = document.getElementById("co-phone").value.trim();
+        const err = document.getElementById("co-details-error");
+        if (!name || !email.includes("@") || !phone) {
+          err.textContent = "Please enter your full name, a valid email address, and a phone number.";
+          err.classList.remove("hidden");
+          return;
+        }
+        if (state.fulfilment === "delivery") {
+          const street = document.getElementById("co-street").value.trim();
+          const area = document.getElementById("co-area").value.trim();
+          if (!street || !area) {
+            err.textContent = "Please enter your street address and area for the delivery demo.";
+            err.classList.remove("hidden");
+            return;
+          }
+        }
+        err.classList.add("hidden");
+        showCheckoutStep(3);
+      });
+
+      document.getElementById("co-back-details-btn").addEventListener("click", () => showCheckoutStep(2));
+
+      // Payment method selection
+      document.querySelectorAll(".pay-method-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          state.paymentMethod = btn.dataset.pay;
+          document.querySelectorAll(".pay-method-btn").forEach((b) => {
+            const active = b === btn;
+            b.classList.toggle("border-2", active);
+            b.classList.toggle("border-forest", active);
+            b.classList.toggle("bg-forest/5", active);
+            b.classList.toggle("text-forest", active);
+            b.classList.toggle("border", !active);
+            b.classList.toggle("border-forest/20", !active);
+            b.classList.toggle("bg-white", !active);
+          });
+          document.getElementById("pay-card-fields").classList.toggle("hidden", state.paymentMethod !== "card");
+          const alt = document.getElementById("pay-alt-info");
+          if (state.paymentMethod === "wallet") {
+            alt.textContent = "Mobile Wallet (Demo): Illustrative wallet selection only. No external payment app is launched and no charge occurs.";
+            alt.classList.remove("hidden");
+          } else if (state.paymentMethod === "venue") {
+            alt.textContent = "Pay at Venue (Demo): Illustrative option only. Confirm accepted payment methods directly with tự do Restaurant & Café.";
+            alt.classList.remove("hidden");
+          } else {
+            alt.classList.add("hidden");
+          }
+        });
+      });
+
+      // Payment submit -> Confirmation
+      document.getElementById("checkout-payment-form").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const err = document.getElementById("co-pay-error");
+        if (state.paymentMethod === "card") {
+          const holder = document.getElementById("pay-holder").value.trim();
+          const num = document.getElementById("pay-number").value.trim();
+          if (!holder || num.length < 12) {
+            err.textContent = "Please keep or enter demo placeholder card details to continue.";
+            err.classList.remove("hidden");
+            return;
+          }
+        }
+        err.classList.add("hidden");
+        const ref = "TUDO-DEMO-" + Math.floor(1000 + Math.random() * 9000);
+        const t = getCartTotals();
+        document.getElementById("confirm-ref").textContent = "Reference: " + ref;
+        document.getElementById("confirm-summary").innerHTML = `
+          <div class="flex justify-between font-semibold text-forest border-b border-forest/10 pb-2">
+            <span>Guest: ${document.getElementById("co-name").value.trim()}</span>
+            <span class="uppercase text-xs">${state.fulfilment}</span>
+          </div>
+          ${state.cart.map((c) => `<div class="flex justify-between text-xs"><span>${c.qty} × ${c.name}</span><span>${fmt(c.price * c.qty)}</span></div>`).join("")}
+          <div class="flex justify-between font-semibold text-forest pt-2 border-t border-forest/10">
+            <span>Simulated Total (incl. 10% Service &amp; 5% VAT)</span>
+            <span>${fmt(t.total)}</span>
+          </div>
+        `;
+        showCheckoutStep(4);
+      });
+
+      document.getElementById("confirm-back-menu-btn").addEventListener("click", () => {
+        checkoutModal.classList.add("hidden");
+        document.getElementById("menu").scrollIntoView({ behavior: "smooth" });
+      });
+      document.getElementById("confirm-new-order-btn").addEventListener("click", () => {
+        state.cart = [];
+        saveCart();
+        renderCart();
+        checkoutModal.classList.add("hidden");
+        document.getElementById("menu").scrollIntoView({ behavior: "smooth" });
+        showToast("Demo basket cleared for a fresh order");
+      });
+
+      // RESERVATION FORM
+      const resForm = document.getElementById("reservation-form");
+      const resConfirm = document.getElementById("res-confirmation");
+      resForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const date = document.getElementById("res-date").value;
+        const time = document.getElementById("res-time").value;
+        const guests = document.getElementById("res-guests").value;
+        const area = document.getElementById("res-area").value;
+        const name = document.getElementById("res-name").value.trim();
+        const email = document.getElementById("res-email").value.trim();
+        const phone = document.getElementById("res-phone").value.trim();
+        const err = document.getElementById("res-error");
+
+        if (!date || !time || !name || !email.includes("@") || !phone) {
+          err.textContent = "Please fill in date, time, full name, valid email, and phone number.";
+          err.classList.remove("hidden");
+          return;
+        }
+        err.classList.add("hidden");
+        document.getElementById("res-summary-box").innerHTML = `
+          <div><strong>Guest:</strong> ${name} (${guests} guests)</div>
+          <div><strong>Date &amp; Time:</strong> ${date} at ${time}</div>
+          <div><strong>Seating Preference:</strong> ${area}</div>
+          <div><strong>Contact:</strong> ${email} · ${phone}</div>
+        `;
+        resForm.classList.add("hidden");
+        resConfirm.classList.remove("hidden");
+      });
+      document.getElementById("res-reset-btn").addEventListener("click", () => {
+        resForm.reset();
+        resDate.value = new Date().toISOString().split("T")[0];
+        resConfirm.classList.add("hidden");
+        resForm.classList.remove("hidden");
+      });
+
+      // CONTACT FORM
+      document.getElementById("contact-form").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const n = document.getElementById("c-name").value.trim();
+        const em = document.getElementById("c-email").value.trim();
+        const msg = document.getElementById("c-message").value.trim();
+        const fb = document.getElementById("contact-feedback");
+        if (!n || !em.includes("@") || !msg) {
+          fb.className = "p-3 rounded-xl text-sm bg-burgundy/10 text-burgundy";
+          fb.textContent = "Please complete your name, valid email, and message.";
+          fb.classList.remove("hidden");
+          return;
+        }
+        fb.className = "p-3 rounded-xl text-sm bg-forest/10 text-forest font-medium";
+        fb.textContent = "Demo only — your inquiry was simulated locally and was not sent to the restaurant.";
+        fb.classList.remove("hidden");
+        e.target.reset();
+      });
+
+      // GALLERY & LIGHTBOX
+      document.querySelectorAll(".gallery-filter-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          state.galleryFilter = btn.dataset.galleryFilter;
+          document.querySelectorAll(".gallery-filter-btn").forEach((b) => {
+            const active = b === btn;
+            b.classList.toggle("bg-forest", active);
+            b.classList.toggle("text-cream", active);
+            b.classList.toggle("bg-cream", !active);
+          });
+          renderGallery();
+        });
+      });
+
+      document.getElementById("gallery-grid").addEventListener("click", (e) => {
+        const card = e.target.closest(".gallery-card");
+        if (card) openLightbox(Number(card.dataset.gidx));
+      });
+      document.getElementById("lb-close").addEventListener("click", () => {
+        document.getElementById("lightbox-modal").classList.add("hidden");
+      });
+      document.getElementById("lb-prev").addEventListener("click", () => {
+        const filtered = state.galleryFilter === "all" ? GALLERY_ITEMS : GALLERY_ITEMS.filter((g) => g.cat === state.galleryFilter);
+        openLightbox((state.lightboxIdx - 1 + filtered.length) % filtered.length);
+      });
+      document.getElementById("lb-next").addEventListener("click", () => {
+        const filtered = state.galleryFilter === "all" ? GALLERY_ITEMS : GALLERY_ITEMS.filter((g) => g.cat === state.galleryFilter);
+        openLightbox((state.lightboxIdx + 1) % filtered.length);
+      });
+
+      // Back to top
+      document.getElementById("back-to-top").addEventListener("click", () => {
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+
+      // Escape key closes modals
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") {
+          document.getElementById("item-modal").classList.add("hidden");
+          document.getElementById("cart-drawer").classList.add("hidden");
+          document.getElementById("checkout-modal").classList.add("hidden");
+          document.getElementById("lightbox-modal").classList.add("hidden");
+        }
+      });
+    });
+  </script>
+</body>
+</html>
